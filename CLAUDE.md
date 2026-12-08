@@ -36,7 +36,7 @@ SvelteKit file-based routing with Svelte 5 runes (`$props()`, `$state()`, etc.).
 
 **Prerendered by default (one runtime exception):** the root `+layout.ts` sets `prerender = true` (and `trailingSlash = "never"`), so routes are generated at build time and served as static assets — including the `sitemap.xml` endpoint. For these, load functions run at build time and query strings cannot drive routing or pagination. One route opts out with `prerender = false`: `src/routes/activity/+page.server.ts` is server-rendered per request so the GitHub activity log is in the HTML crawlers receive (SEO). Its load calls the backend directly over the `BACKEND` service binding via `fetchActivityServer` (a typed Hono RPC client whose transport is the binding, not a public URL; the binding comes from `env` in `cloudflare:workers`, declared in `src/cloudflare.d.ts`); the backend's 1-hour cache keeps the per-request cost off GitHub.
 
-**Configuration:** there is no `svelte.config.js` — SvelteKit 3 takes its options (adapter, mdsvex/Shiki preprocessing, `version.name`, prerender settings) as arguments to the `sveltekit()` plugin in `vite.config.ts`. `tsconfig.json` extends the generated `$app/tsconfig`.
+**Configuration:** there is no `svelte.config.js` — SvelteKit 3 takes its options (adapter, `version.name`, prerender settings) as arguments to the `sveltekit()` plugin in `vite.config.ts`. mdsvex is its own Vite plugin, listed before `sveltekit()`, and registers the `.md` extension itself. `tsconfig.json` extends the generated `$app/tsconfig`.
 
 **Path aliases** are Node subpath imports (the `imports` field in apps/frontend/package.json), not SvelteKit `alias`. Imports need an explicit extension (`#lib/config.ts`, `#components/Link.svelte`):
 - `#components/*` → `./src/components/*`
@@ -65,7 +65,7 @@ Blog posts are globbed by root-relative path (`import.meta.glob("/src/blog_posts
 
 **Images/fonts:** `@sveltejs/enhanced-img` and `vite-imagetools` handle image processing (e.g. the OG image is an SVG rasterized to webp at build time); `fontaine` generates font fallback metrics.
 
-**Blog:** Markdown files in `src/blog_posts/` with YAML frontmatter (title, date, last_updated, description, tags, optional slug, seo_title, image, image_alt). Processed by mdsvex with Shiki highlighting. Listing at `/blog`, posts at `/blog/[slug]`, tag pages at `/blog/tag/[tag]`. The slug is the lowercased filename with underscores turned into hyphens, unless frontmatter `slug` overrides it; legacy underscore URLs 301 via `apps/frontend/_redirects`.
+**Blog:** Markdown files in `src/blog_posts/` with YAML frontmatter (title, date, last_updated, description, tags, optional slug, seo_title, image, image_alt). Compiled by mdsvex 1.x, which parses its own markdown flavour (PFM): `_x_` is italic, `*x*` is bold, `~x~` is subscript, and bare URLs don't autolink. Posts stay in CommonMark style that renders the same under PFM (`_x_`, `**x**`); oxfmt formats posts and enforces it by rewriting `*x*` to `_x_`. `src/lib/mdsvex/template.svelte` replaces `<a>` with `Link` and `<strong>` with `Strong.svelte`, which collapses PFM's nested strong from `**x**`. Code blocks use mdsvex's built-in twinkleplop highlighter with `@twinkleplop/theme-github/dark`, styled in `routes/blog/[slug]/blog.css`. Frontmatter dates are strings. Listing at `/blog`, posts at `/blog/[slug]`, tag pages at `/blog/tag/[tag]`. The slug is the lowercased filename with underscores turned into hyphens, unless frontmatter `slug` overrides it; legacy underscore URLs 301 via `apps/frontend/_redirects`.
 
 **SEO:** Custom `SEO.svelte` component injects JSON-LD structured data, Open Graph tags, Twitter Card tags, canonical URLs, and robots meta into `<svelte:head>`. The schema.org factories and `toJsonLd` serializer come from the [structured-data-generators](https://github.com/VIKTORVAV99/structured-data-generators) package (extracted from this repo) and are imported directly; `src/lib/seo/index.ts` holds only the site-specific pieces (`ROBOTS`, `SITE_OWNER_PERSON_REF`, `SITE_WEBSITE_REF`). Schema types include Person, WebSite, BlogPosting, ProfilePage, CollectionPage, BreadcrumbList, and SoftwareSourceCode. `sitemap.xml` is a prerendered endpoint; `robots.txt` is a static asset.
 
@@ -94,7 +94,7 @@ import { describe, it, expect } from "bun:test";
 
 ## Tooling
 
-- **Formatter:** oxfmt (no config file, uses defaults)
+- **Formatter:** oxfmt (`apps/frontend/.oxfmtrc.json`; formats `.md` posts too)
 - **Linter:** oxlint (no config file, uses defaults, lints `src/` only)
 - **No Prettier or ESLint** — uses Rust-based tooling exclusively
 - **Engine constraint:** `.npmrc` has `engine-strict=true`, requires Bun v1+

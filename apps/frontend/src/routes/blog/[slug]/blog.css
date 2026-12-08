@@ -11,9 +11,9 @@
   }
 }
 
-/* Code blocks (Shiki) */
-.shiki {
-  background-color: var(--color-surface-900) !important;
+/* Code blocks (twinkleplop) */
+pre.twinkleplop {
+  background-color: var(--color-surface-900);
   border-radius: 0.5rem;
   padding: 1rem;
   overflow-x: auto;
