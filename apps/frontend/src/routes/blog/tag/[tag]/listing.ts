@@ -42,7 +42,9 @@ export const loadTagListing = (tag: string, page: number, posts: BlogPostMeta[])
       name: `Posts tagged "${displayTag}"`,
       description,
       url: canonicalURL,
-      mainEntity: createItemListSchema(filtered.map((p) => `${SITE_URL}/blog/${p.slug}`)),
+      mainEntity: createItemListSchema(
+        paginated.pagedPosts.map((p) => `${SITE_URL}/blog/${p.slug}`),
+      ),
       isPartOf: [createCollectionPageRefSchema(`${SITE_URL}/blog`), SITE_WEBSITE_REF],
       about: createDefinedTermSchema({ name: displayTag }),
     }),

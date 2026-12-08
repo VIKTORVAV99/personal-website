@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 
-import { TAG_INDEX_MIN_POSTS } from "#lib/blog.ts";
+import { PAGE_SIZE, TAG_INDEX_MIN_POSTS } from "#lib/blog.ts";
 import { ROBOTS } from "#lib/seo/index.ts";
 
 import { postsTagged } from "../../../../tests/fixtures/posts";
@@ -24,6 +24,20 @@ describe("loadTagListing", () => {
   it("thins the robots directive below the threshold", () => {
     const posts = postsTagged("vite", TAG_INDEX_MIN_POSTS - 1);
     expect(loadTagListing("vite", 1, posts).robots).toBe(ROBOTS.thinArchive);
+  });
+
+  it("lists only the current page's posts in the ItemList", () => {
+    const posts = postsTagged("vite", PAGE_SIZE + 1);
+    const data = loadTagListing("vite", 2, posts);
+    const mainEntity = (
+      data.structuredData[0] as {
+        mainEntity: { numberOfItems: number; itemListElement: { item: string }[] };
+      }
+    ).mainEntity;
+    expect(mainEntity.numberOfItems).toBe(1);
+    expect(mainEntity.itemListElement.map((el) => el.item)).toEqual([
+      `https://viktor.andersson.tech/blog/vite-${PAGE_SIZE}`,
+    ]);
   });
 
   it("titles page 1 without a page number and later pages with one", () => {
