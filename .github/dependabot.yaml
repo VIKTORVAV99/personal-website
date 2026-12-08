@@ -16,7 +16,7 @@ updates:
     open-pull-requests-limit: 10
 
   # Maintain dependencies for npm
-  - package-ecosystem: "npm"
+  - package-ecosystem: "bun"
     directory: "/"
     schedule:
       interval: "weekly"
