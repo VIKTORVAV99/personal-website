@@ -16,7 +16,7 @@
     "format:check": "bun --filter '*' format:check"
   },
   "dependencies": {
-    "hono": "^4.13.14"
+    "hono": "^5.0.0"
   },
   "devDependencies": {
     "oxfmt": "^0.75.0",
