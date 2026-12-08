@@ -40,7 +40,7 @@
     "mdsvex": "^0.12.8",
     "shiki": "^4.5.0",
     "structured-data-generators": "^0.1.2",
-    "svelte": "^5.57.3",
+    "svelte": "^5.60.2",
     "svelte-check": "^4.7.7",
     "tailwindcss": "^4.3.3",
     "vite": "^8.3.5",
