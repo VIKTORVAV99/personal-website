@@ -37,7 +37,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/bun": "^1.4.4",
     "fontaine": "^1.0.3",
-    "mdsvex": "^0.12.8",
+    "mdsvex": "^1.2.0",
     "shiki": "^4.6.0",
     "structured-data-generators": "^0.1.2",
     "svelte": "^5.60.2",
