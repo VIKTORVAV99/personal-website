@@ -8,6 +8,7 @@
   import PostDate from '#components/blog/PostDate.svelte';
   import PostTags from '#components/blog/PostTags.svelte';
   import AuthorBanner from '#components/blog/AuthorBanner.svelte';
+  import '@twinkleplop/theme-github/dark';
   import './blog.css';
 
   let { data }: { data: PageData } = $props();

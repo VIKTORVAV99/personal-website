@@ -1,12 +1,10 @@
-import type { Highlighter } from "shiki";
-
 import adapter from "@sveltejs/adapter-cloudflare";
 import { enhancedImages } from "@sveltejs/enhanced-img";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 import tailwindcss from "@tailwindcss/vite";
 import { FontaineTransform } from "fontaine";
-import { escapeSvelte, mdsvex } from "mdsvex";
+import { mdsvex } from "mdsvex";
 import { execSync } from "node:child_process";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
@@ -49,17 +47,6 @@ const appVersion = () => {
   }
 };
 
-// Created on the first code block, so config loads that compile no markdown
-// (svelte-kit sync, svelte-check) skip loading shiki.
-let shikiHighlighter: Promise<Highlighter> | undefined;
-const getShikiHighlighter = () =>
-  (shikiHighlighter ??= import("shiki").then(({ createHighlighter }) =>
-    createHighlighter({
-      themes: ["github-dark"],
-      langs: ["yaml", "javascript", "typescript", "svelte", "html", "css", "bash", "json"],
-    }),
-  ));
-
 export default defineConfig({
   plugins: [
     FontaineTransform.vite({
@@ -75,30 +62,15 @@ export default defineConfig({
       exclude: /[?&]enhanced/,
     }),
     enhancedImages(),
+    mdsvex({
+      extensions: [".md"],
+      smart_punctuation: true,
+      templates: {
+        default: resolve(import.meta.dirname, "./src/lib/mdsvex/template.svelte"),
+      },
+    }),
     sveltekit({
-      extensions: [".svelte", ".md"],
-      preprocess: [
-        vitePreprocess(),
-        mdsvex({
-          extensions: [".md"],
-          smartypants: {
-            ellipses: true,
-            quotes: true,
-            dashes: "oldschool",
-          },
-          layout: resolve(import.meta.dirname, "./src/lib/mdsvex/layout.svelte"),
-          highlight: {
-            highlighter: async (code, lang) => {
-              const html = (await getShikiHighlighter()).codeToHtml(code, {
-                lang: lang || "text",
-                theme: "github-dark",
-              });
-              const escaped = escapeSvelte(html).replace(/`/g, "&#96;").replace(/\$/g, "&#36;");
-              return `{@html \`${escaped}\`}`;
-            },
-          },
-        }),
-      ],
+      preprocess: [vitePreprocess()],
       adapter: adapter(),
       inlineStyleThreshold: Infinity,
       version: { name: appVersion() },
