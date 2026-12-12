@@ -21,7 +21,7 @@
   "devDependencies": {
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "wrangler": "^4.156.0"
   },
   "engines": {
