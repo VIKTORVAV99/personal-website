@@ -40,7 +40,7 @@
         "@types/bun": "^1.4.4",
         "fontaine": "^1.0.3",
         "mdsvex": "^1.2.0",
-        "structured-data-generators": "^0.1.2",
+        "structured-data-generators": "^0.1.3",
         "svelte": "^5.60.2",
         "svelte-check": "^4.7.9",
         "tailwindcss": "^4.3.3",
@@ -568,7 +568,7 @@
 
     "source-map-js": ["source-map-js@1.2.2", "", {}, "sha512-KGj/8Y43x35aZVDtt+J4mK1hoLGHULMYfSkODJNQjNDC3oW1PqPoxMwo0pLUsWM/UEGzON/NxeHywEfNXNP3Vw=="],
 
-    "structured-data-generators": ["structured-data-generators@0.1.2", "", {}, "sha512-6zb0y2b5z+W65EXRFxxqP4mn8OT43d8/MlW6TlBc185pIspYq0LYYyg6ywjSUgrsxA7zj7Tn/l18iQaEtBel0g=="],
+    "structured-data-generators": ["structured-data-generators@0.1.3", "", {}, "sha512-wPB421jD4Nz53JNm+f3KNV4y9E0Fd/zxuuoxmcTH3u+7nf6/J7YQH/+d7L3j5vTBVv5wKLF48gAyGziGQuBb8w=="],
 
     "supports-color": ["supports-color@10.2.2", "", {}, "sha512-SS+jx45GF1QjgEXQx4NJZV9ImqmO2NPz5FNsIHrsDjh2YsHnawpan7SNQ1o8NuhrbHZy9AZhIoCUiCeaW/C80g=="],
 
