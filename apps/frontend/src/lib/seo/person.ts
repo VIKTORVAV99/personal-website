@@ -76,6 +76,8 @@ export const siteOwnerPerson = createPersonSchema({
     "Apache Beam",
     "Data Visualization",
     "Data Engineering",
+    "Structured Data",
+    "Search Engine Optimization",
     "Open Source Software",
   ],
   worksFor: [
