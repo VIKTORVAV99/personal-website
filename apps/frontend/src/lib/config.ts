@@ -31,6 +31,7 @@ export const SOCIAL_LINKS = [
 export const IDENTITY_URLS: readonly string[] = [
   "https://dev.to/viktorvav99",
   "https://x.com/VIKTORVAV99",
+  "https://www.npmjs.com/~viktorvav99",
 ];
 
 /** Matches the x.com entry in IDENTITY_URLS; emitted as twitter:site and twitter:creator. */
