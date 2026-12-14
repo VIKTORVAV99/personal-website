@@ -16,6 +16,7 @@
   "placement": {
     "mode": "smart",
   },
+  "previews": {},
   "secrets_store_secrets": [
     {
       "binding": "SECRETS",
