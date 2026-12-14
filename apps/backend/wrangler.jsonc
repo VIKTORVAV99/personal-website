@@ -16,6 +16,9 @@
   "placement": {
     "mode": "smart",
   },
+  // Required by `wrangler preview` (Preview builds). Top-level placement already applies to
+  // Previews; bindings are not inherited, so a Preview runs without them until added here.
+  "previews": {},
   "secrets_store_secrets": [
     {
       "binding": "SECRETS",

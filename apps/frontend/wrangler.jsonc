@@ -21,5 +21,8 @@
     "mode": "smart",
   },
   "preview_urls": true,
+  // Required by `wrangler preview` (Preview builds). Top-level placement already applies to
+  // Previews; bindings are not inherited, so a Preview runs without them until added here.
+  "previews": {},
   "services": [{ "binding": "BACKEND", "service": "portfolio-backend" }],
 }
