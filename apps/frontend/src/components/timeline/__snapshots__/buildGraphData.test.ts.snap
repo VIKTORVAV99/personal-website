@@ -174,14 +174,6 @@ exports[`buildGraphData snapshot matches desktop snapshot 1`] = `
       "points": [
         {
           "x": 129,
-          "y": 356,
-        },
-        {
-          "x": 131,
-          "y": 356,
-        },
-        {
-          "x": 131,
           "y": 360,
         },
         {
@@ -221,14 +213,6 @@ exports[`buildGraphData snapshot matches desktop snapshot 1`] = `
       "points": [
         {
           "x": 129,
-          "y": 204,
-        },
-        {
-          "x": 131,
-          "y": 204,
-        },
-        {
-          "x": 131,
           "y": 208,
         },
         {
@@ -242,14 +226,6 @@ exports[`buildGraphData snapshot matches desktop snapshot 1`] = `
       "points": [
         {
           "x": 129,
-          "y": 52,
-        },
-        {
-          "x": 131,
-          "y": 52,
-        },
-        {
-          "x": 131,
           "y": 56,
         },
         {
@@ -319,7 +295,7 @@ exports[`buildGraphData snapshot matches desktop snapshot 1`] = `
       "gridRow": 44,
       "gridRowEnd": 48,
       "lane": 1,
-      "row": 43.5,
+      "row": 44,
       "side": "right",
     },
     {
@@ -390,7 +366,7 @@ exports[`buildGraphData snapshot matches desktop snapshot 1`] = `
       "gridRow": 25,
       "gridRowEnd": 42,
       "lane": 1,
-      "row": 24.5,
+      "row": 25,
       "side": "right",
     },
     {
@@ -414,7 +390,7 @@ exports[`buildGraphData snapshot matches desktop snapshot 1`] = `
       "gridRow": 6,
       "gridRowEnd": 11,
       "lane": 1,
-      "row": 5.5,
+      "row": 6,
       "side": "right",
     },
   ],

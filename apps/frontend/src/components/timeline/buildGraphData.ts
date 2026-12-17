@@ -35,7 +35,7 @@ export const buildGraphData = (
     measuredHeightsByEntry,
   );
 
-  const leaderLines = buildLeaderLines(nodes, laneX, graphWidth, pxPerMonth, laneX(0));
+  const leaderLines = buildLeaderLines(nodes, laneX, graphWidth, pxPerMonth);
 
   return { branches, nodes, graphWidth, laneX, totalGridRows, mode, leaderLines };
 };

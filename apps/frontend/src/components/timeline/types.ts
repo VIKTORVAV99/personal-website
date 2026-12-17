@@ -43,6 +43,18 @@ export interface LeaderLine {
   color: string;
 }
 
+export interface BranchPath {
+  d: string;
+  color: string;
+  forkRow: number;
+  verticalPx: number;
+}
+
+export interface TrunkLabel {
+  y: number;
+  text: string;
+}
+
 export interface GraphData {
   branches: Branch[];
   nodes: CommitNode[];
@@ -71,8 +83,15 @@ export const entryEndAbsMonth = (entry: TimelineEntry): number => {
 
 export const monthToRow = (absMonth: number): number => TOTAL_MONTHS - absMonth + 1;
 
+export const entryStartRow = (entry: TimelineEntry): number =>
+  monthToRow(entryStartAbsMonth(entry));
+
+export const entryEndRow = (entry: TimelineEntry): number => monthToRow(entryEndAbsMonth(entry));
+
 export const nodeY = (row: number, pxPerMonth: number = PX_PER_MONTH): number =>
   (row - 1) * pxPerMonth + pxPerMonth * 0.5 + GRAPH_TOP_PADDING_PX;
+
+export const hasCard = (entry: TimelineEntry): boolean => entry.type !== "life" || entry.showDates;
 
 export const formatDate = (entry: TimelineEntry): string => {
   if (!entry.showDates || entry.startYear == null) return "";

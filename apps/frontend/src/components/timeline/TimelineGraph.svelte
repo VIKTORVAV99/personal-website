@@ -3,14 +3,10 @@
   import { motion } from "#lib/motion.ts";
   import { linear } from "svelte/easing";
   import { draw, fade, scale } from "svelte/transition";
+  import { buildBranchPaths } from "./branchPaths";
   import { LINE_WIDTH, NODE_RADIUS } from "./constants";
-  import {
-    type GraphData,
-    nodeY,
-    monthToRow,
-    toAbsoluteMonth,
-    entryEndAbsMonth,
-  } from "./types";
+  import { buildTrunkLabels } from "./trunkLabels";
+  import { type BranchPath, type GraphData, nodeY } from "./types";
 
   let {
     graphData,
@@ -42,78 +38,17 @@
   const trunkDuration = $derived(maxGridRow * msPerRow);
   const pxPerMs = $derived(trunkPxLen / trunkDuration);
 
-  const drawIn = (bp: { verticalPx: number; forkRow: number }) =>
+  const drawIn = (bp: BranchPath) =>
     motion({ duration: Math.max(400, bp.verticalPx / pxPerMs), delay: rowDelay(bp.forkRow), easing: linear });
   const scaleIn = (row: number) => motion({ duration: 300, delay: rowDelay(row), start: 0 });
   const fadeIn = (y: number) =>
     motion({ duration: 300, delay: (1 - y / totalHeight) * maxGridRow * msPerRow });
 
-  const trunkLabels = $derived.by(() => {
-    const labels: Array<{ y: number; text: string }> = [];
-    for (const year of yearMarkers) {
-      labels.push({
-        y: nodeY(monthToRow(toAbsoluteMonth(year, 1)), pxPerMonth),
-        text: String(year),
-      });
-    }
-    for (const node of graphData.nodes) {
-      if (node.entry.type === "life" && !node.entry.showDates) {
-        labels.push({
-          y: nodeY(node.row, pxPerMonth),
-          text: node.entry.title,
-        });
-      }
-    }
-    return labels;
-  });
+  const trunkLabels = $derived(buildTrunkLabels(graphData.nodes, yearMarkers, pxPerMonth));
 
-  const branchPaths = $derived.by(() => {
-    // Build tick y-positions per branch
-    const ticksByBranch = new Map<string, number[]>();
-    const byBranch = new Map<string, (typeof graphData.nodes)[number][]>();
-    for (const node of graphData.nodes) {
-      if (!byBranch.has(node.branchId)) byBranch.set(node.branchId, []);
-      byBranch.get(node.branchId)!.push(node);
-    }
-    for (const [branchId, nodes] of byBranch) {
-      if (nodes.length < 2) continue;
-      const sorted = [...nodes].sort((a, b) => b.row - a.row);
-      ticksByBranch.set(
-        branchId,
-        sorted
-          .slice(0, -1)
-          .map((n) => nodeY(monthToRow(entryEndAbsMonth(n.entry)), pxPerMonth)),
-      );
-    }
-
-    return graphData.branches.map((branch) => {
-      const mainX = graphData.laneX(0);
-      const bx = graphData.laneX(branch.lane);
-      const forkY = nodeY(branch.forkRow, pxPerMonth);
-      const endY = nodeY(branch.endRow, pxPerMonth);
-      const ch = branch.curveOffset * pxPerMonth;
-      const { isOngoing } = branch;
-
-      let d =
-        `M ${mainX} ${forkY + ch}` +
-        ` C ${mainX} ${forkY + 0.4 * ch}, ${bx} ${forkY + 0.6 * ch}, ${bx} ${forkY}`;
-
-      // Interleave tick segments (sorted descending y, bottom to top)
-      for (const ty of ticksByBranch.get(branch.id) ?? []) {
-        d += ` L ${bx} ${ty} L ${bx - 5} ${ty} L ${bx + 5} ${ty} L ${bx} ${ty}`;
-      }
-
-      d += ` L ${bx} ${endY}`;
-
-      if (!isOngoing) {
-        d +=
-          ` C ${bx} ${endY - 0.6 * ch}, ${mainX} ${endY - 0.4 * ch}, ${mainX} ${endY - ch}`;
-      }
-
-      const verticalPx = Math.abs(forkY + ch - (isOngoing ? endY : endY - ch));
-      return { d, color: branch.color, forkRow: branch.forkRow, verticalPx };
-    });
-  });
+  const branchPaths = $derived(
+    buildBranchPaths(graphData.branches, graphData.nodes, graphData.laneX, pxPerMonth),
+  );
 
   // Held empty until `entered`, so the {#each} items are "added" and animate in.
   const visibleBranches = $derived(entered ? branchPaths : []);

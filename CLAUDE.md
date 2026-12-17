@@ -50,7 +50,7 @@ Blog posts are globbed by root-relative path (`import.meta.glob("/src/blog_posts
 **Key directories:**
 - `src/routes/` — Pages and endpoints (+page.svelte, +page.server.ts, +server.ts, +layout.svelte)
 - `src/components/` — Reusable Svelte components
-- `src/components/timeline/` — Git-graph style timeline; layout math lives in plain TS modules (nodes, lanes, overlap, leader lines) with co-located tests
+- `src/components/timeline/` — Git-graph style timeline; layout math lives in plain TS modules (nodes, lanes, overlap, leader lines, branch paths, trunk labels) with co-located tests that share the factories in `testFixtures.ts`
 - `src/blog_posts/` — Markdown blog posts processed by mdsvex
 - `src/data/metadata.ts` — Static content (timeline entries)
 - `src/interfaces/` — TypeScript interfaces (ProjectConfig, TimelineEntry)
