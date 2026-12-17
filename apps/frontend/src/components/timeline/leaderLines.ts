@@ -49,10 +49,9 @@ export const buildLeaderLines = (
   return visibleNodes.map((node) => {
     const { direction, targetX, channelBase, ranges } = channels[node.side];
     const dotY = nodeY(node.row, pxPerMonth);
-    const cardY = nodeY(node.gridRow, pxPerMonth);
     const dotEdgeX = laneX(node.lane) + direction * DOT_EDGE;
 
-    if (Math.abs(dotY - cardY) < 1) {
+    if (node.row === node.gridRow) {
       // Straight horizontal line
       return {
         points: [
@@ -64,6 +63,7 @@ export const buildLeaderLines = (
     }
 
     // Find a free channel for the vertical segment
+    const cardY = nodeY(node.gridRow, pxPerMonth);
     const yMin = Math.min(dotY, cardY);
     const yMax = Math.max(dotY, cardY);
     const freeIdx = ranges.findIndex(

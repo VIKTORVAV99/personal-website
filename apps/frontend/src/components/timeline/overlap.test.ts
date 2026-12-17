@@ -26,12 +26,6 @@ describe("resolveDesktopOverlap", () => {
     expect(nodes[1].gridRow).toBe(10);
   });
 
-  it("expands small cards to a minimal fallback before measurement", () => {
-    const nodes = [makeNode({ gridRow: 10, gridRowEnd: 11, side: "right" })];
-    resolveDesktopOverlap(nodes, PX_PER_MONTH, 100);
-    expect(nodes[0].gridRowEnd - nodes[0].gridRow).toBe(2);
-  });
-
   it("shrinks large chronological gridRowEnd to match measured height", () => {
     const entry = workEntry();
     const nodes = [makeNode({ gridRow: 10, gridRowEnd: 28, side: "right", entry })];

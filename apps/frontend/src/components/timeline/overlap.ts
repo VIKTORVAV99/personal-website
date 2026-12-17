@@ -15,8 +15,6 @@ export const resolveDesktopOverlap = (
       if (measuredHeight != null) {
         const minSpan = Math.max(2, Math.ceil(measuredHeight / pxPerMonth) + 1);
         node.gridRowEnd = node.gridRow + minSpan;
-      } else if (node.gridRowEnd - node.gridRow < 2) {
-        node.gridRowEnd = node.gridRow + 2;
       }
     }
     let nextRow = -Infinity;
