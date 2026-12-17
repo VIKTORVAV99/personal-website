@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { TimelineEntry } from '#interfaces/timelineEntry.ts';
-	import type { TimelineMode } from './timeline/types';
+	import { hasCard, type TimelineMode } from './timeline/types';
 	import TimelineGraph from './timeline/TimelineGraph.svelte';
 	import TimelineAccordionCard from './timeline/TimelineAccordionCard.svelte';
 	import { CURRENT_YEAR } from '#lib/helpers/currentDate.ts';
@@ -70,7 +70,7 @@
 
 		<!-- Cards -->
 		{#each graphData.nodes as node}
-			{#if !(node.entry.type === 'life' && !node.entry.showDates)}
+			{#if hasCard(node.entry)}
 				{@const isLeft = node.side === 'left'}
 				<div
 					class={[

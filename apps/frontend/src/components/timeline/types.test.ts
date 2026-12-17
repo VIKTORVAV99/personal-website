@@ -13,8 +13,11 @@ import {
   toAbsoluteMonth,
   entryStartAbsMonth,
   entryEndAbsMonth,
+  entryStartRow,
+  entryEndRow,
   monthToRow,
   nodeY,
+  hasCard,
   formatDate,
 } from "./types";
 
@@ -107,6 +110,23 @@ describe("monthToRow", () => {
   });
 });
 
+describe("entryStartRow / entryEndRow", () => {
+  it("returns the row of the entry's start month", () => {
+    const entry = { startYear: 2020, startMonth: 6 } as TimelineEntry;
+    expect(entryStartRow(entry)).toBe(monthToRow(toAbsoluteMonth(2020, 6)));
+  });
+
+  it("returns the row of the entry's end month", () => {
+    const entry = { startYear: 2020, endYear: 2021, endMonth: 6 } as TimelineEntry;
+    expect(entryEndRow(entry)).toBe(monthToRow(toAbsoluteMonth(2021, 6)));
+  });
+
+  it("puts the end above the start", () => {
+    const entry = { startYear: 2020, endYear: 2021 } as TimelineEntry;
+    expect(entryEndRow(entry)).toBeLessThan(entryStartRow(entry));
+  });
+});
+
 describe("nodeY", () => {
   it("returns y position for row 1", () => {
     expect(nodeY(1)).toBe(PX_PER_MONTH * 0.5 + GRAPH_TOP_PADDING_PX);
@@ -122,6 +142,21 @@ describe("nodeY", () => {
     const px = 10;
     expect(nodeY(1, px)).toBe(px * 0.5 + GRAPH_TOP_PADDING_PX);
     expect(nodeY(2, px) - nodeY(1, px)).toBeCloseTo(px);
+  });
+});
+
+describe("hasCard", () => {
+  it("is true for work and education entries", () => {
+    expect(hasCard({ type: "work", showDates: false } as TimelineEntry)).toBe(true);
+    expect(hasCard({ type: "education", showDates: false } as TimelineEntry)).toBe(true);
+  });
+
+  it("is true for a life entry that shows its dates", () => {
+    expect(hasCard({ type: "life", showDates: true } as TimelineEntry)).toBe(true);
+  });
+
+  it("is false for a life entry that hides its dates", () => {
+    expect(hasCard({ type: "life", showDates: false } as TimelineEntry)).toBe(false);
   });
 });
 
