@@ -18,7 +18,7 @@
 </script>
 
 {#snippet postNavLink(href: string, title: string, direction: 'prev' | 'next')}
-  {@const isPrev = direction === 'prev'}
+  {const isPrev = $derived(direction === 'prev')}
   <a
     {href}
     class={[

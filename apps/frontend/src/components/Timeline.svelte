@@ -71,7 +71,7 @@
 		<!-- Cards -->
 		{#each graphData.nodes as node}
 			{#if hasCard(node.entry)}
-				{@const isLeft = node.side === 'left'}
+				{const isLeft = $derived(node.side === 'left')}
 				<div
 					class={[
 						isLeft ? 'col-start-1' : isCompact ? 'col-start-2' : 'col-start-3',

@@ -38,6 +38,8 @@ SvelteKit file-based routing with Svelte 5 runes (`$props()`, `$state()`, etc.).
 
 **Configuration:** there is no `svelte.config.js` — SvelteKit 3 takes its options (adapter, `version.name`, prerender settings) as arguments to the `sveltekit()` plugin in `vite.config.ts`. mdsvex is its own Vite plugin, listed before `sveltekit()`, and registers the `.md` extension itself. `tsconfig.json` extends the generated `$app/tsconfig`.
 
+**Cloudflare build output:** adapter-cloudflare 9 builds the Worker with `@cloudflare/vite-plugin`. It sets the Worker entry and assets directory itself, so `wrangler.jsonc` must not set `main` (the build fails if it points at `.svelte-kit/cloudflare`) or `assets.directory`. The build writes `.svelte-kit/cloudflare/{client,worker}`, and `.wrangler/deploy/config.json` redirects `wrangler deploy` and `wrangler dev` to the generated `worker/wrangler.json`. The plugin's undici needs `worker_threads.markAsUncloneable`, which old Bun lacks (1.3.14 fails, 1.5.0 works), so `bun --bun vite build` needs a current Bun. Use `bun run preview` (`wrangler dev`) for a production-like check: it connects the `BACKEND` binding to a backend running under `wrangler dev`, while `vite preview` does not, so `/activity` shows its error state there.
+
 **Path aliases** are Node subpath imports (the `imports` field in apps/frontend/package.json), not SvelteKit `alias`. Imports need an explicit extension (`#lib/config.ts`, `#components/Link.svelte`):
 - `#components/*` → `./src/components/*`
 - `#data/*` → `./src/data/*`

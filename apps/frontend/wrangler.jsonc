@@ -1,6 +1,5 @@
 {
   "name": "portfolio",
-  "main": ".svelte-kit/cloudflare/_worker.js",
   "compatibility_flags": ["nodejs_als"],
   "compatibility_date": "2026-03-10",
   "routes": [
@@ -9,7 +8,6 @@
   ],
   "assets": {
     "binding": "ASSETS",
-    "directory": ".svelte-kit/cloudflare",
   },
   "observability": {
     "logs": {
