@@ -27,16 +27,12 @@ const structuredData = [
 ];
 
 export const load = (async ({ isDataRequest }) => {
-  const backend = env.BACKEND;
-  // No binding (e.g. build-time discovery or a misconfigured env) → null, which
-  // the page renders as the git-flavored error state.
-  const activity = backend ? fetchActivityServer(backend) : Promise.resolve(null);
+  const activity = fetchActivityServer(env.BACKEND);
   return {
     structuredData,
     description,
-    // Streaming needs JavaScript to render what arrives, and hooks.server.ts
-    // buffers HTML for its ETag anyway — so the HTML path awaits, and only the
-    // __data.json path (a navigation inside the running app) streams.
+    // The HTML path awaits: streaming needs JavaScript to render what arrives,
+    // and hooks.server.ts buffers HTML for its ETag anyway.
     activity: isDataRequest ? activity : await activity,
   };
 }) satisfies PageServerLoad;

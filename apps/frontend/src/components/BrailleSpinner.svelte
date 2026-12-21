@@ -1,10 +1,9 @@
 <!--
-  A terminal spinner without JavaScript. The ten braille frames sit side by
-  side in a strip, and a window one frame wide steps along it.
+  A terminal spinner without JavaScript. The ten braille frames are stacked in
+  a window one line tall, and the stack steps upward through it.
 
-  Monaspace Neon has no braille glyphs, so a system font draws the frames. The
-  window is therefore sized by a hidden copy of one frame and not by `1ch`,
-  which would measure the wrong font.
+  Monaspace Neon has no braille glyphs, so a system font draws the frames; the
+  window takes its width from them, not from `1ch`.
 
   Decorative: it is hidden from assistive technology, so the caller says what
   is loading.
@@ -20,10 +19,9 @@
 
 <style>
   .spinner {
+    --frame-time: 80ms;
     display: inline-block;
-    position: relative;
-    /* One line tall and one frame wide, also where a flex or grid parent
-       would stretch it. */
+    /* One frame wide, also where a flex or grid parent would stretch it. */
     width: max-content;
     height: 1lh;
     overflow: hidden;
@@ -31,29 +29,22 @@
   }
 
   .spinner::before {
-    content: "⠋";
-    visibility: hidden;
-  }
-
-  .spinner::after {
-    content: "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏";
-    position: absolute;
-    top: 0;
-    left: 0;
-    white-space: nowrap;
-    animation: spin 800ms steps(10) infinite;
-    /* One frame lasts 80ms. A negative delay starts mid-cycle, with no wait. */
-    animation-delay: calc(var(--offset) * -80ms);
+    content: "⠋\A⠙\A⠹\A⠸\A⠼\A⠴\A⠦\A⠧\A⠇\A⠏";
+    display: block;
+    white-space: pre;
+    animation: spin calc(10 * var(--frame-time)) steps(10) infinite;
+    /* A negative delay starts mid-cycle, with no wait. */
+    animation-delay: calc(var(--offset) * var(--frame-time) * -1);
   }
 
   @keyframes spin {
     to {
-      transform: translateX(-100%);
+      transform: translateY(-100%);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .spinner::after {
+    .spinner::before {
       animation: none;
     }
   }

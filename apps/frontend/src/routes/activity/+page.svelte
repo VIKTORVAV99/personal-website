@@ -29,23 +29,17 @@
     <!-- data.activity is the log itself on a full page load (rendered into the
          HTML) and a promise on a client-side navigation (streamed in). -->
     {#await data.activity}
-      <!-- One spinner per line that was asked for. The block holds roughly the
-           height the log will take, so the footer doesn't show up and then get
-           pushed away. Two lines per entry is an estimate, not a guarantee:
-           the timestamp doesn't break, so entries run one or two lines wide and
-           more on a phone, and the contributions summary follows them. The
-           spinners sit one line apart, so they don't mark where each entry
-           lands either. -->
+      <span class="sr-only">Loading activity…</span>
+      <!-- One spinner per requested line. The min-height holds about two lines
+           per entry, so the footer doesn't show up and then get pushed away. It
+           is an estimate: entries wrap to more or fewer lines than that. -->
       <div
-        class="flex flex-col gap-2"
+        class="reveal flex flex-col gap-2 text-surface-300"
         style:min-height="calc({LOG_LIMIT * 2}lh + {LOG_LIMIT - 1} * 0.5rem)"
       >
-        <span class="sr-only">Loading activity…</span>
-        <div class="reveal flex flex-col gap-2 text-surface-300">
-          {#each { length: LOG_LIMIT }, row}
-            <BrailleSpinner offset={row} />
-          {/each}
-        </div>
+        {#each { length: LOG_LIMIT }, row}
+          <BrailleSpinner offset={row} />
+        {/each}
       </div>
     {:then activity}
       <div class="flex flex-col gap-2">

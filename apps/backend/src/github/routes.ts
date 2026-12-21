@@ -5,9 +5,8 @@ import { MERGED_PRS_FIELDS, OPENED_ISSUES_FIELDS, shapeActivityLog } from "./lat
 
 const LOG_LIMIT = 15;
 // The /activity page prints this number in its prompt before any data has
-// arrived, so the frontend keeps its own copy. Exporting the literal's type
-// lets it check that copy (`15 satisfies LogLimit`) without importing a value,
-// which would pull this module into the browser bundle.
+// arrived, so the frontend keeps its own copy and checks it against this type
+// (`15 satisfies LogLimit`).
 export type LogLimit = typeof LOG_LIMIT;
 // PR search sorts by update time, so fetch headroom to re-sort by merge time —
 // generous, since a burst of comment activity on old merged PRs can push

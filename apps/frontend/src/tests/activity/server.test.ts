@@ -1,16 +1,15 @@
 import { afterEach, describe, expect, it, mock, spyOn } from "bun:test";
 
-import type { Contributions, LatestActivity } from "#lib/api.ts";
+import type { ActivityResponse, BackendBinding } from "#lib/api.ts";
 
 // The route reads its binding from cloudflare:workers, which only exists in the
 // Workers runtime. Stand in a module whose BACKEND each test sets.
-type Backend = { fetch: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response> };
-const env: { BACKEND?: Backend } = {};
+const env: { BACKEND?: BackendBinding } = {};
 mock.module("cloudflare:workers", () => ({ env }));
 
 const { load } = await import("../../routes/activity/+page.server.ts");
 
-const body: { log: LatestActivity[]; contributions: Contributions } = {
+const body: ActivityResponse = {
   log: [
     {
       type: "pr-merged",
@@ -24,7 +23,7 @@ const body: { log: LatestActivity[]; contributions: Contributions } = {
   contributions: { publicCount: 3, privateCount: 5, days: 7 },
 };
 
-const respondingWith = (response: () => Response): Backend => ({ fetch: async () => response() });
+const respondingWith = (response: Response): BackendBinding => ({ fetch: async () => response });
 
 // load only reads isDataRequest: true for __data.json (a navigation inside the
 // running app), false for the HTML of a full page load.
@@ -36,13 +35,13 @@ afterEach(() => {
 
 describe("/activity load", () => {
   it("awaits the log on a full page load, so it is in the SSR HTML", async () => {
-    env.BACKEND = respondingWith(() => Response.json(body));
+    env.BACKEND = respondingWith(Response.json(body));
     const { activity } = await run(false);
     expect(activity).toEqual(body);
   });
 
   it("returns the log as a promise on a data request, so it streams", async () => {
-    env.BACKEND = respondingWith(() => Response.json(body));
+    env.BACKEND = respondingWith(Response.json(body));
     const { activity } = await run(true);
     expect(activity).toBeInstanceOf(Promise);
     expect(await activity).toEqual(body);
@@ -61,11 +60,7 @@ describe("/activity load", () => {
 
     it(`resolves to null when the backend throws (${path})`, async () => {
       const logged = spyOn(console, "error").mockImplementation(() => {});
-      env.BACKEND = {
-        fetch: async () => {
-          throw new Error("binding unreachable");
-        },
-      };
+      env.BACKEND = { fetch: () => Promise.reject(new Error("binding unreachable")) };
       const { activity } = await run(isDataRequest);
       // Resolves rather than rejects: a rejected streamed promise can crash the server.
       expect(await activity).toBeNull();
@@ -74,9 +69,7 @@ describe("/activity load", () => {
     });
 
     it(`resolves to null when the backend answers with an error (${path})`, async () => {
-      env.BACKEND = respondingWith(() =>
-        Response.json({ error: "github_unavailable" }, { status: 502 }),
-      );
+      env.BACKEND = respondingWith(Response.json({ error: "github_unavailable" }, { status: 502 }));
       const { activity } = await run(isDataRequest);
       expect(await activity).toBeNull();
     });

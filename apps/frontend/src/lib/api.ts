@@ -10,7 +10,7 @@ import { hc, type InferResponseType } from "hono/client";
 const createClient = hc<AppType>;
 
 type Client = ReturnType<typeof createClient>;
-type ActivityResponse = InferResponseType<Client["github"]["activity"]["$get"], 200>;
+export type ActivityResponse = InferResponseType<Client["github"]["activity"]["$get"], 200>;
 export type LatestActivity = ActivityResponse["log"][number];
 export type Contributions = ActivityResponse["contributions"];
 
@@ -22,18 +22,21 @@ export const LOG_LIMIT = 15 satisfies LogLimit;
 
 // The BACKEND service binding, sourced from its one declaration in cloudflare.d.ts
 // (Fetcher itself is a workers-types global the frontend tsconfig doesn't carry).
-type BackendBinding = NonNullable<(typeof env)["BACKEND"]>;
+// It is optional there: build-time discovery and a misconfigured env have none.
+export type BackendBinding = (typeof env)["BACKEND"];
 
 // The /activity page fetches server-side, straight over the BACKEND service
-// binding — no public URL, no proxy. A 200 is a usable body; anything else
-// means "no data", which the page renders as its error state.
+// binding — no public URL, no proxy. A 200 is a usable body; anything else (no
+// binding, a thrown fetch, another status) means "no data", which the page
+// renders as its error state.
 //
 // Never rejects: the page streams this promise on client-side navigations, and
 // a streamed promise that rejects before rendering starts can take the server
-// down as an unhandled rejection. A thrown fetch is "no data" like any non-200.
+// down as an unhandled rejection.
 export const fetchActivityServer = async (
   backend: BackendBinding,
 ): Promise<ActivityResponse | null> => {
+  if (!backend) return null;
   try {
     const client = createClient("https://portfolio-backend", {
       fetch: backend.fetch.bind(backend) as typeof globalThis.fetch,
