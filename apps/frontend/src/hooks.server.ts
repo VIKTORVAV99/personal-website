@@ -9,6 +9,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   });
 
   // Add an ETag to SSR HTML responses and return 304 when If-None-Match matches.
+  // This buffers the body, so keep it to HTML: /activity streams its data responses.
   if (
     event.request.method === "GET" &&
     response.status === 200 &&

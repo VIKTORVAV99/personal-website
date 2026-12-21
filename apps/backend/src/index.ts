@@ -31,5 +31,7 @@ const app = new Hono<{ Bindings: Bindings }>()
   .route("/github", githubRoutes);
 
 export type AppType = typeof app;
+// Types only: an exported value would pull this app into the frontend bundle.
+export type { LogLimit } from "./github/routes";
 
 export default app;

@@ -4,6 +4,8 @@ import { CONTRIBUTION_DAYS, CONTRIBUTIONS_FIELDS, shapeContributionCounts } from
 import { MERGED_PRS_FIELDS, OPENED_ISSUES_FIELDS, shapeActivityLog } from "./latestActivity";
 
 const LOG_LIMIT = 15;
+// The frontend keeps its own copy and checks it against this type.
+export type LogLimit = typeof LOG_LIMIT;
 // PR search sorts by update time, so fetch headroom to re-sort by merge time —
 // generous, since a burst of comment activity on old merged PRs can push
 // recent merges far down the update-sorted list; issue search sorts by

@@ -23,10 +23,13 @@ const structuredData = [
   createBreadcrumbListSchema([{ name: "Home", url: SITE_URL }, { name: "Activity" }]),
 ];
 
-export const load = (async () => {
-  const backend = env.BACKEND;
-  // No binding (e.g. build-time discovery or a misconfigured env) → null, which
-  // the page renders as the git-flavored error state.
-  const activity = backend ? await fetchActivityServer(backend) : null;
-  return { structuredData, description, activity };
+export const load = (async ({ isDataRequest }) => {
+  const activity = fetchActivityServer(env.BACKEND);
+  return {
+    structuredData,
+    description,
+    // Streamed on a client-side navigation, so the shell renders first. The HTML
+    // path awaits: streaming needs JavaScript, and hooks.server.ts buffers HTML.
+    activity: isDataRequest ? activity : await activity,
+  };
 }) satisfies PageServerLoad;

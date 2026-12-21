@@ -19,6 +19,10 @@
     "mode": "smart",
   },
   "preview_urls": true,
-  "previews": {},
+  // Previews don't inherit bindings. A Preview's service binding can only call
+  // a deployed Worker, so this is the production backend.
+  "previews": {
+    "services": [{ "binding": "BACKEND", "service": "portfolio-backend" }],
+  },
   "services": [{ "binding": "BACKEND", "service": "portfolio-backend" }],
 }
