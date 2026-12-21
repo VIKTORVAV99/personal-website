@@ -106,7 +106,7 @@
 
     <!-- Commit nodes -->
     {#each visibleNodes as node}
-      {@const ny = nodeY(node.row, pxPerMonth)}
+      {const ny = $derived(nodeY(node.row, pxPerMonth))}
       <circle
         cx={graphData.laneX(node.lane)}
         cy={ny}
@@ -119,7 +119,7 @@
 
     <!-- Trunk labels (year markers + life labels) -->
     {#each visibleLabels as label}
-      {@const mx = graphData.laneX(0)}
+      {const mx = $derived(graphData.laneX(0))}
       <g in:fade={fadeIn(label.y)}>
         <rect
           x={mx - 16}

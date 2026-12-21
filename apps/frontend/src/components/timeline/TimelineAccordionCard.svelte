@@ -26,7 +26,7 @@
 {#snippet timelineCard()}
 	<p class="text-sm">{entry.title}</p>
 	{#if entry.location}
-		<div class="flex flex-wrap text-sm text-surface-300" class:justify-end={isRight}>
+		<div class={['flex flex-wrap text-sm text-surface-300', { 'justify-end': isRight }]}>
 			<p>{entry.location}</p>
 			{#if entry.employmentType}
 				<span class="mx-1">|</span>
@@ -63,7 +63,7 @@
 		<ChevronsDownUp size={16} class="hidden group-open:block shrink-0 text-surface-400" />
 		<ChevronsUpDown size={16} class="block group-open:hidden shrink-0 text-surface-400" />
 	</summary>
-	<div class="px-3 pb-2" class:text-right={isRight}>
+	<div class={['px-3 pb-2', { 'text-right': isRight }]}>
 		{@render timelineCard()}
 	</div>
 </details>
