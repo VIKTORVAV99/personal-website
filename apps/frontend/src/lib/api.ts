@@ -14,25 +14,21 @@ export type ActivityResponse = InferResponseType<Client["github"]["activity"]["$
 export type LatestActivity = ActivityResponse["log"][number];
 export type Contributions = ActivityResponse["contributions"];
 
-// How many entries the log holds at most — the `-n` in the page's prompt, which
-// renders before any data has arrived. The backend owns the number; this copy
-// is checked against its literal type, so changing one without the other fails
-// the type check rather than leaving the prompt quietly wrong.
+// The `-n` in the page's prompt, which renders before any data arrives. The
+// backend owns the number: `satisfies` fails the type check if the two differ.
 export const LOG_LIMIT = 15 satisfies LogLimit;
 
 // The BACKEND service binding, sourced from its one declaration in cloudflare.d.ts
 // (Fetcher itself is a workers-types global the frontend tsconfig doesn't carry).
-// It is optional there: build-time discovery and a misconfigured env have none.
+// Optional: build-time discovery and a misconfigured env have none.
 export type BackendBinding = (typeof env)["BACKEND"];
 
 // The /activity page fetches server-side, straight over the BACKEND service
-// binding — no public URL, no proxy. A 200 is a usable body; anything else (no
-// binding, a thrown fetch, another status) means "no data", which the page
-// renders as its error state.
+// binding — no public URL, no proxy. A 200 is a usable body; anything else
+// means "no data", which the page renders as its error state.
 //
-// Never rejects: the page streams this promise on client-side navigations, and
-// a streamed promise that rejects before rendering starts can take the server
-// down as an unhandled rejection.
+// Never rejects: the page streams this promise, and a streamed promise that
+// rejects can take the server down as an unhandled rejection.
 export const fetchActivityServer = async (
   backend: BackendBinding,
 ): Promise<ActivityResponse | null> => {

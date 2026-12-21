@@ -2,8 +2,7 @@ import { afterEach, describe, expect, it, mock, spyOn } from "bun:test";
 
 import type { ActivityResponse, BackendBinding } from "#lib/api.ts";
 
-// The route reads its binding from cloudflare:workers, which only exists in the
-// Workers runtime. Stand in a module whose BACKEND each test sets.
+// cloudflare:workers only exists in the Workers runtime; each test sets BACKEND.
 const env: { BACKEND?: BackendBinding } = {};
 mock.module("cloudflare:workers", () => ({ env }));
 
@@ -25,8 +24,7 @@ const body: ActivityResponse = {
 
 const respondingWith = (response: Response): BackendBinding => ({ fetch: async () => response });
 
-// load only reads isDataRequest: true for __data.json (a navigation inside the
-// running app), false for the HTML of a full page load.
+// true for __data.json (a client-side navigation), false for a full page load.
 const run = (isDataRequest: boolean) => load({ isDataRequest } as Parameters<typeof load>[0]);
 
 afterEach(() => {
@@ -48,7 +46,6 @@ describe("/activity load", () => {
   });
 
   it("returns the page's static data without waiting for the backend", async () => {
-    // A backend that never answers must not hold up the shell on a data request.
     env.BACKEND = { fetch: () => new Promise<Response>(() => {}) };
     const { description, structuredData } = await run(true);
     expect(description).toBeString();
@@ -62,7 +59,6 @@ describe("/activity load", () => {
       const logged = spyOn(console, "error").mockImplementation(() => {});
       env.BACKEND = { fetch: () => Promise.reject(new Error("binding unreachable")) };
       const { activity } = await run(isDataRequest);
-      // Resolves rather than rejects: a rejected streamed promise can crash the server.
       expect(await activity).toBeNull();
       expect(logged).toHaveBeenCalledTimes(1);
       logged.mockRestore();

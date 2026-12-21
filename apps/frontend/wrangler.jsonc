@@ -21,10 +21,8 @@
     "mode": "smart",
   },
   "preview_urls": true,
-  // Previews don't inherit bindings, so BACKEND is repeated here. It points at
-  // the production backend because a Preview's service binding can only call a
-  // deployed Worker, never another Worker's Preview. Frontend Previews get real
-  // data; backend changes on a branch are not exercised by them.
+  // Previews don't inherit bindings. A Preview's service binding can only call
+  // a deployed Worker, so this is the production backend.
   "previews": {
     "services": [{ "binding": "BACKEND", "service": "portfolio-backend" }],
   },

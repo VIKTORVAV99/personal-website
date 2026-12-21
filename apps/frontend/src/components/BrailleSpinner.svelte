@@ -1,17 +1,9 @@
 <!--
-  A terminal spinner without JavaScript. The ten braille frames are stacked in
-  a window one line tall, and the stack steps upward through it.
-
-  Monaspace Neon has no braille glyphs, so a system font draws the frames; the
-  window takes its width from them, not from `1ch`.
-
-  Decorative: it is hidden from assistive technology, so the caller says what
-  is loading.
+  A CSS-only terminal spinner: ten braille frames stacked in a window one line
+  tall. Decorative, so the caller says what is loading.
 -->
 <script lang="ts">
-  // How many frames into its cycle the spinner starts. A column of spinners
-  // given their row index ripples instead of ticking as one block, the way a
-  // terminal would draw `frames[(tick + row) % frames.length]`.
+  // Frames into the cycle to start at, so a column of spinners can ripple.
   let { offset = 0 }: { offset?: number } = $props();
 </script>
 
@@ -21,7 +13,8 @@
   .spinner {
     --frame-time: 80ms;
     display: inline-block;
-    /* One frame wide, also where a flex or grid parent would stretch it. */
+    /* Stops a flex parent stretching it. Not 1ch: a system font draws the
+       braille, since Monaspace Neon has none. */
     width: max-content;
     height: 1lh;
     overflow: hidden;

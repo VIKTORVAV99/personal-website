@@ -10,9 +10,6 @@ import type { PageServerLoad } from "./$types";
 // Rendered per request (not prerendered like the rest of the site): the git log
 // is the page's real content, so it must be in the HTML crawlers receive. The
 // backend's 1-hour cache keeps the per-request cost off GitHub.
-//
-// Only full page loads wait for it, though. A client-side navigation gets the
-// log as a streamed promise, so the page shell renders before the data is in.
 export const prerender = false;
 
 const description = "A live feed of my recently merged pull requests and opened issues.";
@@ -31,8 +28,8 @@ export const load = (async ({ isDataRequest }) => {
   return {
     structuredData,
     description,
-    // The HTML path awaits: streaming needs JavaScript to render what arrives,
-    // and hooks.server.ts buffers HTML for its ETag anyway.
+    // Streamed on a client-side navigation, so the shell renders first. The HTML
+    // path awaits: streaming needs JavaScript, and hooks.server.ts buffers HTML.
     activity: isDataRequest ? activity : await activity,
   };
 }) satisfies PageServerLoad;

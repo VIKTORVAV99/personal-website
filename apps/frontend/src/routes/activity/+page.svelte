@@ -23,16 +23,13 @@
 <div class="page-container">
   <TitleText path="activity" heading="Activity" subtitle={data.description} />
   <section class="font-mono text-base flex flex-col gap-4 w-full leading-tight" aria-label="Latest GitHub activity">
-    <!-- The command is known before its output is: -n is the limit asked for,
-         not the number of lines that came back. -->
+    <!-- -n is the limit asked for, not the number of lines that came back. -->
     <span class="text-lg"><Highlight>$</Highlight> gh activity -n {LOG_LIMIT}</span>
-    <!-- data.activity is the log itself on a full page load (rendered into the
-         HTML) and a promise on a client-side navigation (streamed in). -->
+    <!-- The log itself on a full page load, a promise on a client-side navigation. -->
     {#await data.activity}
       <span class="sr-only">Loading activity…</span>
-      <!-- One spinner per requested line. The min-height holds about two lines
-           per entry, so the footer doesn't show up and then get pushed away. It
-           is an estimate: entries wrap to more or fewer lines than that. -->
+      <!-- The min-height is an estimate (two lines per entry) that keeps the
+           footer from jumping when the log arrives. -->
       <div
         class="reveal flex flex-col gap-2 text-surface-300"
         style:min-height="calc({LOG_LIMIT * 2}lh + {LOG_LIMIT - 1} * 0.5rem)"
@@ -60,8 +57,7 @@
 </div>
 
 <style>
-  /* Hidden for its first 200ms — the same grace the layout's navigation
-     progress bar gets — so a warm backend doesn't flash the spinners. */
+  /* Hidden for its first 200ms, so a warm backend doesn't flash the spinners. */
   .reveal {
     animation: hold-hidden 200ms;
   }
