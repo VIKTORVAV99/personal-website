@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { LOG_LIMIT } from "portfolio-backend/limits";
+
   import ActivityLine from "#components/ActivityLine.svelte";
   import ContributionsSummary from "#components/ContributionsSummary.svelte";
   import Highlight from "#components/Highlight.svelte";
@@ -9,8 +11,6 @@
   import type { PageData } from "./$types";
 
   let { data }: { data: PageData } = $props();
-  // Server-rendered: null means the backend was unreachable at request time.
-  const activity = $derived(data.activity);
 </script>
 
 <SEO
@@ -23,20 +23,54 @@
 <div class="page-container">
   <TitleText path="activity" heading="Activity" subtitle={data.description} />
   <section class="font-mono text-base flex flex-col gap-4 w-full leading-tight" aria-label="Latest GitHub activity">
-    <span class="text-lg"
-      ><Highlight>$</Highlight> gh activity{activity?.log.length ? ` -n ${activity.log.length}` : ""}</span
-    >
-    <div class="flex flex-col gap-2">
-      {#if activity === null}
-        <span class="text-surface-300">fatal: unable to read from remote</span>
-      {:else if activity.log.length === 0}
-        <span class="text-surface-300">no recent activity</span>
-      {:else}
-        {#each activity.log as entry}
-          <ActivityLine activity={entry} />
-        {/each}
-      {/if}
-      <ContributionsSummary contributions={activity?.contributions ?? null} />
-    </div>
+    <!-- The command is known before its output is: -n is the limit asked for,
+         not the number of lines that came back. -->
+    <span class="text-lg"><Highlight>$</Highlight> gh activity -n {LOG_LIMIT}</span>
+    <!-- data.activity is the log itself on a full page load (rendered into the
+         HTML) and a promise on a client-side navigation (streamed in). -->
+    {#await data.activity}
+      <!-- Holds roughly the height the log will take, so the footer doesn't
+           show up and then get pushed away. Two lines per entry is an estimate:
+           the timestamp doesn't break, so entries run one or two lines wide and
+           more on a phone, and the contributions summary follows them. -->
+      <div
+        class="flex flex-col gap-2"
+        style:min-height="calc({LOG_LIMIT * 2}lh + {LOG_LIMIT - 1} * 0.5rem)"
+      >
+        <span class="sr-only">Loading activity…</span>
+        <span class="reveal text-surface-300" aria-hidden="true"
+          >remote: Enumerating objects…<span class="motion-safe:animate-pulse">▌</span></span
+        >
+      </div>
+    {:then activity}
+      <div class="flex flex-col gap-2">
+        <!-- null means the backend was unreachable at request time. -->
+        {#if activity === null}
+          <span class="text-surface-300">fatal: unable to read from remote</span>
+        {:else if activity.log.length === 0}
+          <span class="text-surface-300">no recent activity</span>
+        {:else}
+          {#each activity.log as entry}
+            <ActivityLine activity={entry} />
+          {/each}
+        {/if}
+        <ContributionsSummary contributions={activity?.contributions ?? null} />
+      </div>
+    {/await}
   </section>
 </div>
+
+<style>
+  /* Hidden for its first 200ms — the same grace the layout's navigation
+     progress bar gets — so a warm backend doesn't flash a loading line. */
+  .reveal {
+    animation: hold-hidden 200ms;
+  }
+
+  @keyframes hold-hidden {
+    from,
+    to {
+      visibility: hidden;
+    }
+  }
+</style>
