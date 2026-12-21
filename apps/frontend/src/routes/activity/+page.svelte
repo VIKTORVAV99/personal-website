@@ -1,10 +1,9 @@
 <script lang="ts">
-  import { LOG_LIMIT } from "portfolio-backend/limits";
-
   import ActivityLine from "#components/ActivityLine.svelte";
   import ContributionsSummary from "#components/ContributionsSummary.svelte";
   import Highlight from "#components/Highlight.svelte";
   import TitleText from "#components/TitleText.svelte";
+  import { LOG_LIMIT } from "#lib/api.ts";
   import SEO from "#lib/seo/components/SEO.svelte";
   import { pageTitle } from "#lib/helpers/pageTitle.ts";
   import { SITE_URL } from "#lib/config.ts";

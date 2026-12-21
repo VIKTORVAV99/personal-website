@@ -2,8 +2,13 @@ import { Hono } from "hono";
 import { getGithubToken, githubGraphql, GITHUB_USERNAME, type GithubEnv } from "./client";
 import { CONTRIBUTION_DAYS, CONTRIBUTIONS_FIELDS, shapeContributionCounts } from "./contributions";
 import { MERGED_PRS_FIELDS, OPENED_ISSUES_FIELDS, shapeActivityLog } from "./latestActivity";
-import { LOG_LIMIT } from "./limits";
 
+const LOG_LIMIT = 15;
+// The /activity page prints this number in its prompt before any data has
+// arrived, so the frontend keeps its own copy. Exporting the literal's type
+// lets it check that copy (`15 satisfies LogLimit`) without importing a value,
+// which would pull this module into the browser bundle.
+export type LogLimit = typeof LOG_LIMIT;
 // PR search sorts by update time, so fetch headroom to re-sort by merge time —
 // generous, since a burst of comment activity on old merged PRs can push
 // recent merges far down the update-sorted list; issue search sorts by
