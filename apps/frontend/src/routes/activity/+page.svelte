@@ -42,8 +42,8 @@
       >
         <span class="sr-only">Loading activity…</span>
         <div class="reveal flex flex-col gap-2 text-surface-300">
-          {#each { length: LOG_LIMIT }}
-            <BrailleSpinner />
+          {#each { length: LOG_LIMIT }, row}
+            <BrailleSpinner offset={row} />
           {/each}
         </div>
       </div>

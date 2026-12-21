@@ -9,7 +9,14 @@
   Decorative: it is hidden from assistive technology, so the caller says what
   is loading.
 -->
-<span class="spinner" aria-hidden="true"></span>
+<script lang="ts">
+  // How many frames into its cycle the spinner starts. A column of spinners
+  // given their row index ripples instead of ticking as one block, the way a
+  // terminal would draw `frames[(tick + row) % frames.length]`.
+  let { offset = 0 }: { offset?: number } = $props();
+</script>
+
+<span class="spinner" style:--offset={offset} aria-hidden="true"></span>
 
 <style>
   .spinner {
@@ -35,6 +42,8 @@
     left: 0;
     white-space: nowrap;
     animation: spin 800ms steps(10) infinite;
+    /* One frame lasts 80ms. A negative delay starts mid-cycle, with no wait. */
+    animation-delay: calc(var(--offset) * -80ms);
   }
 
   @keyframes spin {
