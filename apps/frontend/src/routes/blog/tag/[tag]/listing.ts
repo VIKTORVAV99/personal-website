@@ -1,19 +1,18 @@
 import {
   createBreadcrumbListSchema,
-  createCollectionPageRefSchema,
   createCollectionPageSchema,
   createDefinedTermSchema,
-  createUrlItemListSchema,
+  createItemListSchema,
 } from "structured-data-generators";
 
 import type { BlogPostMeta } from "#lib/blog.ts";
 
-import { getPostsForTag, isTagIndexable, paginatePosts, postURL, slugifyTag } from "#lib/blog.ts";
+import { getPostsForTag, isTagIndexable, paginatePosts, slugifyTag } from "#lib/blog.ts";
 import { SITE_URL } from "#lib/config.ts";
 import { pageTitle } from "#lib/helpers/pageTitle.ts";
 import { buildPaginationURLs } from "#lib/helpers/paginationURLs.ts";
 import { ROBOTS } from "#lib/seo/index.ts";
-import { SITE_WEBSITE_REF } from "#lib/seo/nodes.server.ts";
+import { postRef, SITE_BLOG_REF } from "#lib/seo/nodes.server.ts";
 
 /** Shared load logic for /blog/tag/[tag] and /blog/tag/[tag]/page/[page]. */
 export const loadTagListing = (tag: string, page: number, posts: BlogPostMeta[]) => {
@@ -43,8 +42,8 @@ export const loadTagListing = (tag: string, page: number, posts: BlogPostMeta[])
       name: `Posts tagged "${displayTag}"`,
       description,
       url: canonicalURL,
-      mainEntity: createUrlItemListSchema(paginated.pagedPosts.map((p) => postURL(p.slug))),
-      isPartOf: [createCollectionPageRefSchema(`${SITE_URL}/blog`), SITE_WEBSITE_REF],
+      mainEntity: createItemListSchema(paginated.pagedPosts.map(postRef)),
+      isPartOf: SITE_BLOG_REF,
       about: createDefinedTermSchema({ name: displayTag }),
     }),
     createBreadcrumbListSchema([

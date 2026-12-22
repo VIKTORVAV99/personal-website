@@ -2,17 +2,18 @@ import {
   createBlogSchema,
   createBreadcrumbListSchema,
   createCollectionPageSchema,
+  createItemListSchema,
   createNodeRef,
-  createUrlItemListSchema,
 } from "structured-data-generators";
 
 import type { BlogPostMeta } from "#lib/blog.ts";
 
 import { getAllPosts } from "#lib/blog.server.ts";
-import { paginatePosts, postURL } from "#lib/blog.ts";
+import { paginatePosts } from "#lib/blog.ts";
 import { BLOG_DESCRIPTION, SITE_URL } from "#lib/config.ts";
 import { buildPaginationURLs } from "#lib/helpers/paginationURLs.ts";
 import {
+  postId,
   postRef,
   SITE_BLOG_ID,
   SITE_BLOG_REF,
@@ -37,7 +38,9 @@ export const loadBlogListing = (page: number, posts: BlogPostMeta[] = getAllPost
       name: "Blog",
       description: BLOG_DESCRIPTION,
       url: canonicalURL,
-      mainEntity: createUrlItemListSchema(paginated.pagedPosts.map((p) => postURL(p.slug))),
+      mainEntity: createItemListSchema(
+        paginated.pagedPosts.map((p) => createNodeRef(postId(p.slug))),
+      ),
       isPartOf: SITE_WEBSITE_REF,
       about: createNodeRef(SITE_BLOG_ID),
     }),

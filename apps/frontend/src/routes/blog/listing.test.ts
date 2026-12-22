@@ -23,12 +23,12 @@ describe("loadBlogListing", () => {
 
     const page1 = itemListOf(loadBlogListing(1, all));
     expect(page1.numberOfItems).toBe(PAGE_SIZE);
-    expect(page1.itemListElement[0].url).toBe(`${SITE_URL}/blog/post-0`);
+    expect(page1.itemListElement[0].item).toEqual({ "@id": `${SITE_URL}/blog/post-0#article` });
 
     const page2 = itemListOf(loadBlogListing(2, all));
     expect(page2.numberOfItems).toBe(1);
-    expect(page2.itemListElement.map((el) => el.url)).toEqual([
-      `${SITE_URL}/blog/post-${PAGE_SIZE}`,
+    expect(page2.itemListElement.map((el) => el.item)).toEqual([
+      { "@id": `${SITE_URL}/blog/post-${PAGE_SIZE}#article` },
     ]);
   });
 
