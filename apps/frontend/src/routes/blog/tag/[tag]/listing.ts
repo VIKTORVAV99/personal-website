@@ -1,9 +1,7 @@
 import {
-  createBreadcrumbListSchema,
   createCollectionPageSchema,
   createDefinedTermSchema,
   createItemListSchema,
-  createNodeRef,
 } from "structured-data-generators";
 
 import type { BlogPostMeta } from "#lib/blog.ts";
@@ -13,7 +11,7 @@ import { SITE_URL } from "#lib/config.ts";
 import { pageTitle } from "#lib/helpers/pageTitle.ts";
 import { buildPaginationURLs } from "#lib/helpers/paginationURLs.ts";
 import { ROBOTS } from "#lib/seo/index.ts";
-import { postRef, SITE_BLOG_REF } from "#lib/seo/nodes.server.ts";
+import { pageBreadcrumbs, postRef, SITE_BLOG_REF } from "#lib/seo/nodes.server.ts";
 
 /** Shared load logic for /blog/tag/[tag] and /blog/tag/[tag]/page/[page]. */
 export const loadTagListing = (tag: string, page: number, posts: BlogPostMeta[]) => {
@@ -37,7 +35,9 @@ export const loadTagListing = (tag: string, page: number, posts: BlogPostMeta[])
 
   const description = `Browse ${totalPosts} blog ${totalPosts === 1 ? "post" : "posts"} tagged with "${displayTag}".`;
 
-  const breadcrumb = createNodeRef(`${canonicalURL}#breadcrumb`);
+  const { breadcrumb, breadcrumbList } = pageBreadcrumbs(canonicalURL, SITE_BLOG_REF, {
+    name: `#${displayTag}`,
+  });
 
   const structuredData = [
     createCollectionPageSchema({
@@ -51,14 +51,7 @@ export const loadTagListing = (tag: string, page: number, posts: BlogPostMeta[])
       about: createDefinedTermSchema({ name: displayTag }),
       breadcrumb,
     }),
-    createBreadcrumbListSchema(
-      [
-        { name: "Home", url: SITE_URL },
-        { name: "Blog", url: `${SITE_URL}/blog` },
-        { name: `#${displayTag}` },
-      ],
-      breadcrumb,
-    ),
+    breadcrumbList,
   ];
 
   return {

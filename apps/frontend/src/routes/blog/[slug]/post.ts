@@ -1,17 +1,17 @@
 import { error } from "@sveltejs/kit";
-import {
-  createArticleSchema,
-  createBreadcrumbListSchema,
-  createNodeRef,
-  createWebPageSchema,
-} from "structured-data-generators";
+import { createArticleSchema, createWebPageSchema } from "structured-data-generators";
 
 import type { BlogPostMeta } from "#lib/blog.ts";
 
 import { getAllPosts } from "#lib/blog.server.ts";
 import { postURL } from "#lib/blog.ts";
 import { SITE_URL } from "#lib/config.ts";
-import { postRef, SITE_BLOG_REF, SITE_OWNER_PERSON_REF } from "#lib/seo/nodes.server.ts";
+import {
+  pageBreadcrumbs,
+  postRef,
+  SITE_BLOG_REF,
+  SITE_OWNER_PERSON_REF,
+} from "#lib/seo/nodes.server.ts";
 
 /** Load logic for /blog/[slug]. */
 export const loadPost = (slug: string, posts: BlogPostMeta[] = getAllPosts()) => {
@@ -22,8 +22,10 @@ export const loadPost = (slug: string, posts: BlogPostMeta[] = getAllPosts()) =>
   // Build the canonical from the post's own slug, not the param, so a
   // mixed-case request can never become its own canonical URL.
   const canonicalURL = postURL(post.slug);
-  const breadcrumb = createNodeRef(`${canonicalURL}#breadcrumb`);
-  const datePublished = new Date(post.date).toISOString();
+  const { breadcrumb, breadcrumbList } = pageBreadcrumbs(canonicalURL, SITE_BLOG_REF, {
+    name: post.title,
+  });
+  const article = postRef(post);
   const dateModified = new Date(post.last_updated || post.date).toISOString();
 
   const prevPost =
@@ -50,11 +52,11 @@ export const loadPost = (slug: string, posts: BlogPostMeta[] = getAllPosts()) =>
     image,
     imageAlt: post.image_alt,
     canonicalURL,
-    datePublished,
+    datePublished: article.datePublished,
     dateModified,
     structuredData: [
       createArticleSchema({
-        ...postRef(post),
+        ...article,
         inLanguage: "en",
         dateModified,
         author: SITE_OWNER_PERSON_REF,
@@ -66,14 +68,7 @@ export const loadPost = (slug: string, posts: BlogPostMeta[] = getAllPosts()) =>
         wordCount: post.wordCount,
         timeRequired: `PT${post.readingTime}M`,
       }),
-      createBreadcrumbListSchema(
-        [
-          { name: "Home", url: SITE_URL },
-          { name: "Blog", url: `${SITE_URL}/blog` },
-          { name: post.title },
-        ],
-        breadcrumb,
-      ),
+      breadcrumbList,
     ],
     prevPost,
     nextPost,

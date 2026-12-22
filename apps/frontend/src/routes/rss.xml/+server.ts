@@ -1,7 +1,7 @@
 export const prerender = true;
 import { getAllPosts } from "#lib/blog.server.ts";
 import { postURL } from "#lib/blog.ts";
-import { BLOG_DESCRIPTION, SITE_AUTHOR, SITE_URL } from "#lib/config.ts";
+import { BLOG_DESCRIPTION, BLOG_URL, SITE_AUTHOR, SITE_URL } from "#lib/config.ts";
 
 interface RssItem {
   title: string;
@@ -12,7 +12,7 @@ interface RssItem {
 
 export const _channel = {
   title: SITE_AUTHOR,
-  link: `${SITE_URL}/blog`,
+  link: BLOG_URL,
   description: BLOG_DESCRIPTION,
   feedURL: `${SITE_URL}/rss.xml`,
 };

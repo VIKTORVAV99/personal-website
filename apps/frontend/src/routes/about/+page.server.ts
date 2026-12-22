@@ -1,11 +1,7 @@
-import {
-  createBreadcrumbListSchema,
-  createNodeRef,
-  createProfilePageSchema,
-} from "structured-data-generators";
+import { createNodeRef, createProfilePageSchema } from "structured-data-generators";
 
 import { SITE_URL } from "#lib/config.ts";
-import { SITE_WEBSITE_REF } from "#lib/seo/nodes.server.ts";
+import { pageBreadcrumbs, SITE_WEBSITE_REF } from "#lib/seo/nodes.server.ts";
 import {
   PORTRAIT_ID,
   PROFILE_DATE_CREATED,
@@ -16,7 +12,7 @@ import {
 import type { PageServerLoad } from "./$types";
 
 const pageUrl = `${SITE_URL}/about`;
-const breadcrumb = createNodeRef(`${pageUrl}#breadcrumb`);
+const { breadcrumb, breadcrumbList } = pageBreadcrumbs(pageUrl, { name: "About" });
 
 const structuredData = [
   createProfilePageSchema({
@@ -31,7 +27,7 @@ const structuredData = [
     dateModified: PROFILE_DATE_MODIFIED,
     mainEntity: siteOwnerPerson,
   }),
-  createBreadcrumbListSchema([{ name: "Home", url: SITE_URL }, { name: "About" }], breadcrumb),
+  breadcrumbList,
 ];
 
 export const load = (() => ({

@@ -1,6 +1,5 @@
 import {
   createBlogSchema,
-  createBreadcrumbListSchema,
   createCollectionPageSchema,
   createItemListSchema,
   createNodeRef,
@@ -10,9 +9,10 @@ import type { BlogPostMeta } from "#lib/blog.ts";
 
 import { getAllPosts } from "#lib/blog.server.ts";
 import { paginatePosts } from "#lib/blog.ts";
-import { BLOG_DESCRIPTION, SITE_URL } from "#lib/config.ts";
+import { BLOG_DESCRIPTION, BLOG_URL } from "#lib/config.ts";
 import { buildPaginationURLs } from "#lib/helpers/paginationURLs.ts";
 import {
+  pageBreadcrumbs,
   postId,
   postRef,
   SITE_BLOG_ID,
@@ -26,12 +26,12 @@ export const loadBlogListing = (page: number, posts: BlogPostMeta[] = getAllPost
   const paginated = paginatePosts(posts, page);
 
   const { canonicalURL, prevURL, nextURL } = buildPaginationURLs(
-    `${SITE_URL}/blog`,
+    BLOG_URL,
     paginated.currentPage,
     paginated.totalPages,
   );
 
-  const breadcrumb = createNodeRef(`${canonicalURL}#breadcrumb`);
+  const { breadcrumb, breadcrumbList } = pageBreadcrumbs(canonicalURL, { name: "Blog" });
 
   const structuredData = [
     createCollectionPageSchema({
@@ -54,7 +54,7 @@ export const loadBlogListing = (page: number, posts: BlogPostMeta[] = getAllPost
       author: SITE_OWNER_PERSON_REF,
       blogPost: paginated.pagedPosts.map(postRef),
     }),
-    createBreadcrumbListSchema([{ name: "Home", url: SITE_URL }, { name: "Blog" }], breadcrumb),
+    breadcrumbList,
   ];
 
   return {

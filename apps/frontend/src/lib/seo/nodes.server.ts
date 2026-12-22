@@ -1,6 +1,8 @@
 import {
   createArticleSchema,
   createBlogSchema,
+  createBreadcrumbListSchema,
+  createNodeRef,
   createPersonSchema,
   createWebSiteSchema,
 } from "structured-data-generators";
@@ -8,7 +10,7 @@ import {
 import type { BlogPostMeta } from "#lib/blog.ts";
 
 import { postURL } from "#lib/blog.ts";
-import { SITE_AUTHOR, SITE_URL } from "#lib/config.ts";
+import { BLOG_URL, SITE_AUTHOR, SITE_URL } from "#lib/config.ts";
 
 export const SITE_OWNER_PERSON_REF = createPersonSchema({
   "@id": `${SITE_URL}/#person`,
@@ -23,13 +25,13 @@ export const SITE_WEBSITE_REF = createWebSiteSchema({
   url: SITE_URL,
 });
 
-export const SITE_BLOG_ID = `${SITE_URL}/blog#blog`;
+export const SITE_BLOG_ID = `${BLOG_URL}#blog`;
 
 /** Slim version of the Blog node declared on the blog listing pages. */
 export const SITE_BLOG_REF = createBlogSchema({
   "@id": SITE_BLOG_ID,
   name: "Blog",
-  url: `${SITE_URL}/blog`,
+  url: BLOG_URL,
   isPartOf: SITE_WEBSITE_REF,
 });
 
@@ -45,3 +47,15 @@ export const postRef = (post: BlogPostMeta) =>
     datePublished: new Date(post.date).toISOString(),
     url: postURL(post.slug),
   });
+
+/** A page's breadcrumbs, starting at Home, and the reference that links the page to them. */
+export const pageBreadcrumbs = (pageURL: string, ...trail: { name: string; url?: string }[]) => {
+  const breadcrumb = createNodeRef(`${pageURL}#breadcrumb`);
+  return {
+    breadcrumb,
+    breadcrumbList: createBreadcrumbListSchema(
+      [{ name: "Home", url: SITE_URL }, ...trail],
+      breadcrumb,
+    ),
+  };
+};
