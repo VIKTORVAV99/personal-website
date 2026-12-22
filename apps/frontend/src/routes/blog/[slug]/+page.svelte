@@ -1,15 +1,18 @@
 <script lang="ts">
-  import type { PageData } from './$types';
-  import SEO from '#lib/seo/components/SEO.svelte';
-  import { pageTitle } from '#lib/helpers/pageTitle.ts';
-  import { postPath, postURL } from '#lib/blog.ts';
   import ChevronLeft from "@lucide/svelte/icons/chevron-left";
   import ChevronRight from "@lucide/svelte/icons/chevron-right";
-  import PostDate from '#components/blog/PostDate.svelte';
-  import PostTags from '#components/blog/PostTags.svelte';
-  import AuthorBanner from '#components/blog/AuthorBanner.svelte';
-  import '@twinkleplop/theme-github/dark';
-  import './blog.css';
+
+  import AuthorBanner from "#components/blog/AuthorBanner.svelte";
+  import PostDate from "#components/blog/PostDate.svelte";
+  import PostTags from "#components/blog/PostTags.svelte";
+  import { postPath, postURL } from "#lib/blog.ts";
+  import { pageTitle } from "#lib/helpers/pageTitle.ts";
+  import SEO from "#lib/seo/components/SEO.svelte";
+
+  import type { PageData } from "./$types";
+  import "@twinkleplop/theme-github/dark";
+
+  import "./blog.css";
 
   let { data }: { data: PageData } = $props();
 
@@ -17,26 +20,28 @@
   const nextURL = $derived(data.prevPost ? postURL(data.prevPost.slug) : undefined);
 </script>
 
-{#snippet postNavLink(href: string, title: string, direction: 'prev' | 'next')}
-  {const isPrev = $derived(direction === 'prev')}
+{#snippet postNavLink(href: string, title: string, direction: "prev" | "next")}
+  {const isPrev = $derived(direction === "prev")}
   <a
     {href}
     class={[
-      'group relative flex items-center md:max-w-1/2 text-surface-300 hover:text-accent transition-colors',
-      !isPrev && 'text-right md:ml-auto'
+      "group text-surface-300 hover:text-accent relative flex items-center transition-colors md:max-w-1/2",
+      !isPrev && "text-right md:ml-auto",
     ]}
   >
     {#if isPrev}
-      <span class="absolute -left-6 top-1/2 -translate-y-1/2">
+      <span class="absolute top-1/2 -left-6 -translate-y-1/2">
         <ChevronLeft size={16} />
       </span>
     {/if}
-    <div class={['flex flex-col', !isPrev && 'items-end']}>
-      <span class="text-xs font-mono uppercase tracking-wide">{isPrev ? "Newer" : "Older"}</span>
-      <span class="text-sm text-surface-300 group-hover:text-accent transition-colors">{title}</span>
+    <div class={["flex flex-col", !isPrev && "items-end"]}>
+      <span class="font-mono text-xs tracking-wide uppercase">{isPrev ? "Newer" : "Older"}</span>
+      <span class="text-surface-300 group-hover:text-accent text-sm transition-colors">
+        {title}
+      </span>
     </div>
     {#if !isPrev}
-      <span class="absolute -right-6 top-1/2 -translate-y-1/2">
+      <span class="absolute top-1/2 -right-6 -translate-y-1/2">
         <ChevronRight size={16} />
       </span>
     {/if}
@@ -50,8 +55,8 @@
   type="article"
   canonicalURL={data.canonicalURL}
   structuredData={data.structuredData}
-  prevURL={prevURL}
-  nextURL={nextURL}
+  {prevURL}
+  {nextURL}
   publishedTime={data.datePublished}
   modifiedTime={data.dateModified}
   tags={data.metadata.tags}
@@ -59,10 +64,14 @@
   imageAlt={data.imageAlt}
 />
 
-<article class="w-full max-w-prose mx-auto mt-16 flex flex-1 flex-col gap-8">
+<article class="mx-auto mt-16 flex w-full max-w-prose flex-1 flex-col gap-8">
   <header class="flex flex-col gap-3">
     <h1>{data.metadata.title}</h1>
-    <PostDate date={data.metadata.date} lastUpdated={data.metadata.last_updated} readingTime={data.readingTime} />
+    <PostDate
+      date={data.metadata.date}
+      lastUpdated={data.metadata.last_updated}
+      readingTime={data.readingTime}
+    />
     <PostTags tags={data.metadata.tags} />
     <AuthorBanner />
   </header>
@@ -70,8 +79,11 @@
     <data.component />
   </section>
   {#if data.prevPost || data.nextPost}
-    <footer class="mt-auto w-full flex flex-col md:flex-row md:justify-between items-center md:items-start gap-4 md:gap-8" aria-label="Post navigation">
-      <div class="flex flex-col md:contents gap-4 max-w-2/3">
+    <footer
+      class="mt-auto flex w-full flex-col items-center gap-4 md:flex-row md:items-start md:justify-between md:gap-8"
+      aria-label="Post navigation"
+    >
+      <div class="flex max-w-2/3 flex-col gap-4 md:contents">
         {#if data.prevPost}
           {@render postNavLink(postPath(data.prevPost.slug), data.prevPost.title, "prev")}
         {/if}

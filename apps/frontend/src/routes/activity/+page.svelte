@@ -5,9 +5,10 @@
   import Highlight from "#components/Highlight.svelte";
   import TitleText from "#components/TitleText.svelte";
   import { LOG_LIMIT } from "#lib/api.ts";
-  import SEO from "#lib/seo/components/SEO.svelte";
-  import { pageTitle } from "#lib/helpers/pageTitle.ts";
   import { SITE_URL } from "#lib/config.ts";
+  import { pageTitle } from "#lib/helpers/pageTitle.ts";
+  import SEO from "#lib/seo/components/SEO.svelte";
+
   import type { PageData } from "./$types";
 
   let { data }: { data: PageData } = $props();
@@ -22,7 +23,10 @@
 
 <div class="page-container">
   <TitleText path="activity" heading="Activity" subtitle={data.description} />
-  <section class="font-mono text-base flex flex-col gap-4 w-full leading-tight" aria-label="Latest GitHub activity">
+  <section
+    class="flex w-full flex-col gap-4 font-mono text-base leading-tight"
+    aria-label="Latest GitHub activity"
+  >
     <!-- -n is the limit asked for, not the number of lines that came back. -->
     <span class="text-lg"><Highlight>$</Highlight> gh activity -n {LOG_LIMIT}</span>
     <!-- The log itself on a full page load, a promise on a client-side navigation. -->
@@ -31,7 +35,7 @@
       <!-- The min-height is an estimate (two lines per entry) that keeps the
            footer from jumping when the log arrives. -->
       <div
-        class="reveal flex flex-col gap-2 text-surface-300"
+        class="reveal text-surface-300 flex flex-col gap-2"
         style:min-height="calc({LOG_LIMIT * 2}lh + {LOG_LIMIT - 1} * 0.5rem)"
       >
         {#each { length: LOG_LIMIT }, row}

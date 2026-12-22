@@ -1,8 +1,9 @@
 <script lang="ts">
   import { page } from "$app/state";
   import TriangleAlert from "@lucide/svelte/icons/triangle-alert";
-  import StatusPage from "#components/StatusPage.svelte";
+
   import Highlight from "#components/Highlight.svelte";
+  import StatusPage from "#components/StatusPage.svelte";
   import SEO from "#lib/seo/components/SEO.svelte";
   import { ROBOTS } from "#lib/seo/index.ts";
 </script>

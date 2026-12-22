@@ -11,7 +11,7 @@
   const showUpdated = $derived(lastUpdated && formatDate(lastUpdated) !== formatDate(date));
 </script>
 
-<div class="flex flex-wrap items-center gap-2 text-sm font-mono text-surface-300">
+<div class="text-surface-300 flex flex-wrap items-center gap-2 font-mono text-sm">
   <time datetime={date}>
     {formatDate(date)}
   </time>

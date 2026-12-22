@@ -9,11 +9,11 @@
   }: { path: string; heading?: string; subtitle?: string; prefix?: string } = $props();
 </script>
 
-<div class="w-full flex flex-col gap-2 border-b border-surface-700 pb-6">
+<div class="border-surface-700 flex w-full flex-col gap-2 border-b pb-6">
   {#if heading}
     <h1 class="sr-only">{heading}</h1>
   {/if}
-  <div class="font-mono break-all text-4xl font-bold text-surface-100" aria-hidden="true">
+  <div class="text-surface-100 font-mono text-4xl font-bold break-all" aria-hidden="true">
     <Highlight>{prefix[0]}</Highlight>{prefix.slice(1)}{path}
   </div>
   {#if subtitle}

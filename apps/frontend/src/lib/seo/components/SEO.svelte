@@ -1,5 +1,9 @@
 <script lang="ts">
+  import type { StructuredDataSchema } from "structured-data-generators";
+
   import { page } from "$app/state";
+  import { toJsonLd } from "structured-data-generators";
+
   import {
     FALLBACK_HERO_IMAGE,
     FALLBACK_HERO_IMAGE_HEIGHT,
@@ -10,9 +14,9 @@
     SITE_AUTHOR,
     TWITTER_HANDLE,
   } from "#lib/config.ts";
-  import type { StructuredDataSchema } from "structured-data-generators";
+
   import type { Robots } from "..";
-  import { toJsonLd } from "structured-data-generators";
+
   import { ROBOTS } from "..";
 
   let {
