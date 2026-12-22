@@ -23,6 +23,7 @@ import {
 import { SITE_OWNER_PERSON_REF } from "#lib/seo/nodes.server.ts";
 
 export const electricityMaps = createOrganizationSchema({
+  "@id": `${SITE_URL}/#electricity-maps`,
   name: "Electricity Maps",
   url: "https://www.electricitymaps.com",
   description: "The world's most comprehensive electricity data platform",
@@ -34,6 +35,7 @@ export const electricityMaps = createOrganizationSchema({
 });
 
 const ikea = createOrganizationSchema({
+  "@id": `${SITE_URL}/#ikea`,
   name: "IKEA",
   url: "https://www.ikea.com",
   location: createPlaceSchema("Älmhult", "SE"),
@@ -41,6 +43,7 @@ const ikea = createOrganizationSchema({
 });
 
 const hh = createCollegeOrUniversitySchema({
+  "@id": `${SITE_URL}/#halmstad-university`,
   name: "Halmstad University",
   url: "https://www.hh.se",
   location: createPlaceSchema("Halmstad", "SE"),
@@ -129,6 +132,7 @@ export const siteOwnerPerson = createPersonSchema({
       educationalLevel: "Upper secondary",
       datePublished: "2020-06",
       recognizedBy: createHighSchoolSchema({
+        "@id": `${SITE_URL}/#haganasskolan`,
         name: "Haganässkolan",
         location: createPlaceSchema("Älmhult", "SE"),
         sameAs: ["https://www.wikidata.org/wiki/Q89791742"],
