@@ -32,7 +32,6 @@ export const electricityMaps = createOrganizationSchema({
   sameAs: [
     "https://www.wikidata.org/wiki/Q109023297",
     "https://www.linkedin.com/company/electricitymaps/",
-    "https://electricitymap.org",
   ],
 });
 
