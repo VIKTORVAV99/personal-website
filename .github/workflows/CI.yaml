@@ -95,8 +95,8 @@ jobs:
         with:
           name: build
           path: apps/frontend/.svelte-kit/cloudflare
-  dedupe:
-    name: Dedupe
+  dedupe-dependencies:
+    name: Dedupe Dependencies
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
