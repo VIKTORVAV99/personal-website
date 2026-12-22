@@ -79,7 +79,7 @@
   --color-surface-950: #111111;
 
   /* Accent | #22c55e (green) — brand accent for highlights, active nav,
-     content-link hovers, and prose markers. The single source of truth;
+     content-link hovers, focus rings, and prose markers. The single source of truth;
      use `accent` utilities (text-accent, hover:text-accent, …) not green-*. */
   --color-accent: #22c55e;
 
@@ -107,6 +107,14 @@ a {
 
 a:hover {
   @apply underline;
+}
+
+/* Keyboard focus ring for every focusable element */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
 }
 
 /* Heading typography scale — descending ladder, used outside blog prose

@@ -70,7 +70,7 @@
   {#each links as link}
     <a
       href={link.href}
-      class="text-lg md:text-center whitespace-nowrap max-md:py-2 max-md:px-4 rounded-full underline-offset-4 font-medium min-w-20 outline-none"
+      class="text-lg md:text-center whitespace-nowrap max-md:py-2 max-md:px-4 rounded-full underline-offset-4 font-medium min-w-20"
       aria-label={link.label}
       aria-current={isActive(link.href) ? "page" : undefined}
     >
@@ -109,7 +109,7 @@
 <!-- #region Header -->
   <a
     href="#main-content"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 rounded-full glass-surface px-4 py-2 font-mono text-sm"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 rounded-full glass-surface font-mono text-sm focus-visible:-outline-offset-4"
   >
     Skip to content
   </a>
@@ -127,7 +127,7 @@
     <details class="relative md:hidden" bind:open bind:this={mobileMenu}>
       <summary
         aria-label="Navigation menu"
-        class="list-none cursor-pointer rounded-full glass-surface p-3 text-surface-50 outline-none w-fit"
+        class="list-none cursor-pointer rounded-full glass-surface p-3 text-surface-50 w-fit focus-visible:-outline-offset-4"
       >
         <Menu size={24} />
       </summary>

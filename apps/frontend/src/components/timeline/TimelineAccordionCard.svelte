@@ -55,7 +55,7 @@
 	style="{isRight ? 'border-right' : 'border-left'}: 4px solid {color}"
 >
 	<summary
-		class="list-none cursor-pointer flex w-full items-center justify-between px-3 py-2 gap-2 {isRight
+		class="list-none cursor-pointer rounded-lg focus-visible:-outline-offset-4 flex w-full items-center justify-between px-3 py-2 gap-2 {isRight
 			? 'text-right flex-row-reverse'
 			: 'text-left'}"
 	>
