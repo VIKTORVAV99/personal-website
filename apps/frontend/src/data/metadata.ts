@@ -19,7 +19,7 @@ const primaryWorkEntries: TimelineEntry[] = [
     endYear: 2025,
     endMonth: 6,
     description:
-      "Building and nurturing the open source community of electricitymaps-contrib as well as maintaining the open source repository of Electricity Maps. Which contains the date ingestion parsers and contained the frontend code of the public web app.",
+      "Building and nurturing the open source community of electricitymaps-contrib as well as maintaining the open source repository of Electricity Maps. Which contains the data ingestion parsers and contained the frontend code of the public web app.",
     location: "Remote, Denmark",
   },
   {

@@ -115,7 +115,7 @@ exports[`buildGraphData snapshot matches desktop snapshot 1`] = `
       "endRow": 1,
       "entries": [
         {
-          "description": "Building and nurturing the open source community of electricitymaps-contrib as well as maintaining the open source repository of Electricity Maps. Which contains the date ingestion parsers and contained the frontend code of the public web app.",
+          "description": "Building and nurturing the open source community of electricitymaps-contrib as well as maintaining the open source repository of Electricity Maps. Which contains the data ingestion parsers and contained the frontend code of the public web app.",
           "employmentType": "Part-time",
           "endMonth": 6,
           "endYear": 2025,
@@ -348,7 +348,7 @@ exports[`buildGraphData snapshot matches desktop snapshot 1`] = `
       "branchId": "electricity-maps",
       "color": "#a855f7",
       "entry": {
-        "description": "Building and nurturing the open source community of electricitymaps-contrib as well as maintaining the open source repository of Electricity Maps. Which contains the date ingestion parsers and contained the frontend code of the public web app.",
+        "description": "Building and nurturing the open source community of electricitymaps-contrib as well as maintaining the open source repository of Electricity Maps. Which contains the data ingestion parsers and contained the frontend code of the public web app.",
         "employmentType": "Part-time",
         "endMonth": 6,
         "endYear": 2025,

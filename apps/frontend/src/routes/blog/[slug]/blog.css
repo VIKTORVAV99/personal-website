@@ -9,6 +9,20 @@
   :where(th) a {
     color: var(--color-accent);
   }
+
+  /* Scroll box around tables, carrying the table's prose margin. The padding
+     leaves room for the focus rings of links at the table's edges. */
+  .table-scroll {
+    --ring-room: 4px;
+    overflow-x: auto;
+    padding: var(--ring-room);
+    scroll-padding-inline: var(--ring-room);
+    margin: calc(1.75em - var(--ring-room)) calc(-1 * var(--ring-room));
+  }
+
+  .table-scroll > table {
+    margin-block: 0;
+  }
 }
 
 /* Code blocks (twinkleplop) */
