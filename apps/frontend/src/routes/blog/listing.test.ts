@@ -1,10 +1,12 @@
+import type { CollectionPageSchema } from "structured-data-generators";
+
 import { describe, expect, it } from "bun:test";
 
 import type { BlogPostMeta } from "#lib/blog.ts";
 
 import { PAGE_SIZE } from "#lib/blog.ts";
 import { SITE_URL } from "#lib/config.ts";
-import { postId, SITE_BLOG_ID, SITE_BLOG_REF } from "#lib/seo/index.ts";
+import { SITE_BLOG_ID, SITE_BLOG_REF } from "#lib/seo/nodes.server.ts";
 
 import { makePost } from "../../tests/fixtures/posts";
 import { loadBlogListing } from "./listing";
@@ -13,11 +15,7 @@ const posts = (count: number): BlogPostMeta[] =>
   Array.from({ length: count }, (_, i) => makePost({ slug: `post-${i}` }));
 
 const itemListOf = (data: ReturnType<typeof loadBlogListing>) =>
-  (
-    data.structuredData[0] as {
-      mainEntity: { numberOfItems: number; itemListElement: { url: string }[] };
-    }
-  ).mainEntity;
+  (data.structuredData[0] as CollectionPageSchema).mainEntity;
 
 describe("loadBlogListing", () => {
   it("lists only the current page's posts in the ItemList", () => {
@@ -54,7 +52,7 @@ describe("loadBlogListing", () => {
       blogPost: [
         {
           "@type": "BlogPosting",
-          "@id": postId(slug),
+          "@id": `${SITE_URL}/blog/${slug}#article`,
           headline: slug,
           description: slug,
           datePublished: "2026-01-01T00:00:00.000Z",

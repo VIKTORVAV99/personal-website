@@ -1,19 +1,17 @@
 import { createSoftwareSourceCodeSchema, createWebSiteSchema } from "structured-data-generators";
 
 import { getAllPosts } from "#lib/blog.server.ts";
-import { SITE_URL, SITE_DESCRIPTION, SITE_AUTHOR, REPO_URL, LICENSE_URL } from "#lib/config.ts";
-import { SITE_OWNER_PERSON_REF, SITE_WEBSITE_REF } from "#lib/seo/index.ts";
+import { SITE_DESCRIPTION, REPO_URL, LICENSE_URL } from "#lib/config.ts";
+import { SITE_OWNER_PERSON_REF, SITE_WEBSITE_REF } from "#lib/seo/nodes.server.ts";
 import { siteOwnerPerson } from "#lib/seo/person.ts";
 
 import type { PageServerLoad } from "./$types";
 
 const structuredData = [
   createWebSiteSchema({
+    ...SITE_WEBSITE_REF,
     inLanguage: "en",
-    "@id": SITE_WEBSITE_REF["@id"],
-    name: SITE_AUTHOR,
     alternateName: "viktor.andersson.tech",
-    url: SITE_URL,
     description: SITE_DESCRIPTION,
     author: SITE_OWNER_PERSON_REF,
     publisher: SITE_OWNER_PERSON_REF,

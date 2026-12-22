@@ -1,5 +1,4 @@
 import {
-  createArticleSchema,
   createBlogSchema,
   createBreadcrumbListSchema,
   createCollectionPageSchema,
@@ -14,12 +13,12 @@ import { paginatePosts } from "#lib/blog.ts";
 import { BLOG_DESCRIPTION, SITE_URL } from "#lib/config.ts";
 import { buildPaginationURLs } from "#lib/helpers/paginationURLs.ts";
 import {
-  postId,
+  postRef,
   SITE_BLOG_ID,
   SITE_BLOG_REF,
   SITE_OWNER_PERSON_REF,
   SITE_WEBSITE_REF,
-} from "#lib/seo/index.ts";
+} from "#lib/seo/nodes.server.ts";
 
 /** Shared load logic for /blog and /blog/page/[page]. */
 export const loadBlogListing = (page: number, posts: BlogPostMeta[] = getAllPosts()) => {
@@ -49,15 +48,7 @@ export const loadBlogListing = (page: number, posts: BlogPostMeta[] = getAllPost
       description: BLOG_DESCRIPTION,
       inLanguage: "en",
       author: SITE_OWNER_PERSON_REF,
-      blogPost: paginated.pagedPosts.map((p) =>
-        createArticleSchema({
-          "@id": postId(p.slug),
-          headline: p.title,
-          description: p.description,
-          datePublished: new Date(p.date).toISOString(),
-          url: `${SITE_URL}/blog/${p.slug}`,
-        }),
-      ),
+      blogPost: paginated.pagedPosts.map(postRef),
     }),
     createBreadcrumbListSchema([{ name: "Home", url: SITE_URL }, { name: "Blog" }]),
   ];

@@ -8,8 +8,8 @@ import {
 import type { BlogPostMeta } from "#lib/blog.ts";
 
 import { getAllPosts } from "#lib/blog.server.ts";
-import { FALLBACK_HERO_IMAGE, SITE_URL } from "#lib/config.ts";
-import { postId, SITE_BLOG_REF, SITE_OWNER_PERSON_REF } from "#lib/seo/index.ts";
+import { SITE_URL } from "#lib/config.ts";
+import { postRef, SITE_BLOG_REF, SITE_OWNER_PERSON_REF } from "#lib/seo/nodes.server.ts";
 
 import type { PageServerLoadEvent } from "./$types";
 
@@ -31,11 +31,7 @@ export const _loadPost = (slug: string, posts: BlogPostMeta[] = getAllPosts()) =
       ? { slug: posts[index + 1].slug, title: posts[index + 1].title }
       : undefined;
 
-  const ownImage = post.image
-    ? post.image.startsWith("http")
-      ? post.image
-      : `${SITE_URL}${post.image}`
-    : undefined;
+  const image = post.image ? new URL(post.image, SITE_URL).href : undefined;
 
   return {
     slug: post.slug,
@@ -49,26 +45,22 @@ export const _loadPost = (slug: string, posts: BlogPostMeta[] = getAllPosts()) =
       tags: post.tags,
     },
     readingTime: post.readingTime,
-    image: ownImage ?? FALLBACK_HERO_IMAGE,
+    image,
     imageAlt: post.image_alt,
     postUrl,
     datePublished,
     dateModified,
     structuredData: [
       createArticleSchema({
-        "@id": postId(post.slug),
+        ...postRef(post),
         inLanguage: "en",
-        headline: post.title,
-        description: post.description,
-        datePublished,
         dateModified,
         author: SITE_OWNER_PERSON_REF,
         publisher: SITE_OWNER_PERSON_REF,
         keywords: post.tags,
-        url: postUrl,
         mainEntityOfPage: createWebPageSchema({ "@id": postUrl }),
         isPartOf: SITE_BLOG_REF,
-        image: ownImage,
+        image,
         wordCount: post.wordCount,
         timeRequired: `PT${post.readingTime}M`,
       }),

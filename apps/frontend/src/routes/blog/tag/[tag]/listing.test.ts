@@ -1,3 +1,5 @@
+import type { CollectionPageSchema } from "structured-data-generators";
+
 import { describe, expect, it } from "bun:test";
 
 import { PAGE_SIZE, TAG_INDEX_MIN_POSTS } from "#lib/blog.ts";
@@ -29,11 +31,7 @@ describe("loadTagListing", () => {
   it("lists only the current page's posts in the ItemList", () => {
     const posts = postsTagged("vite", PAGE_SIZE + 1);
     const data = loadTagListing("vite", 2, posts);
-    const mainEntity = (
-      data.structuredData[0] as {
-        mainEntity: { numberOfItems: number; itemListElement: { url: string }[] };
-      }
-    ).mainEntity;
+    const mainEntity = (data.structuredData[0] as CollectionPageSchema).mainEntity;
     expect(mainEntity.numberOfItems).toBe(1);
     expect(mainEntity.itemListElement.map((el) => el.url)).toEqual([
       `https://viktor.andersson.tech/blog/vite-${PAGE_SIZE}`,

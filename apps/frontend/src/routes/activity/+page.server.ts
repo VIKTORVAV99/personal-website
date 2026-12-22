@@ -7,7 +7,7 @@ import {
 
 import { fetchActivityServer } from "#lib/api.ts";
 import { SITE_URL } from "#lib/config.ts";
-import { SITE_WEBSITE_REF } from "#lib/seo/index.ts";
+import { SITE_WEBSITE_REF } from "#lib/seo/nodes.server.ts";
 
 import type { PageServerLoad } from "./$types";
 
@@ -19,7 +19,7 @@ export const prerender = false;
 const description = "A live feed of my recently merged pull requests and opened issues.";
 
 const pageUrl = `${SITE_URL}/activity`;
-const breadcrumbId = `${pageUrl}#breadcrumb`;
+const breadcrumb = createNodeRef(`${pageUrl}#breadcrumb`);
 
 const structuredData = [
   createWebPageSchema({
@@ -29,11 +29,9 @@ const structuredData = [
     description,
     inLanguage: "en",
     isPartOf: SITE_WEBSITE_REF,
-    breadcrumb: createNodeRef(breadcrumbId),
+    breadcrumb,
   }),
-  createBreadcrumbListSchema([{ name: "Home", url: SITE_URL }, { name: "Activity" }], {
-    "@id": breadcrumbId,
-  }),
+  createBreadcrumbListSchema([{ name: "Home", url: SITE_URL }, { name: "Activity" }], breadcrumb),
 ];
 
 export const load = (async ({ isDataRequest }) => {
