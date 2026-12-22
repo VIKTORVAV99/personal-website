@@ -108,8 +108,8 @@ Jobs run on push to main, PRs, and weekly schedule:
 2. **oxlint** — lint (depends on oxfmt)
 3. **svelte-check** — type checking (depends on oxfmt)
 4. **test** — unit tests (depends on oxfmt, syncs SvelteKit first)
-5. **build** — production build + upload artifact (depends on oxlint, svelte-check, test)
-6. **dedupe-dependencies** — fails if `bun.lock` has duplicate versions that can be merged; fix with `bun dedupe` (independent)
+5. **dedupe-dependencies** — fails if `bun.lock` has duplicate versions that can be merged; fix with `bun dedupe` (depends on oxfmt)
+6. **build** — production build + upload artifact (depends on oxlint, svelte-check, test, dedupe-dependencies)
 7. **CodeQL** — security analysis (independent)
 
 Deploy job exists but is commented out.
