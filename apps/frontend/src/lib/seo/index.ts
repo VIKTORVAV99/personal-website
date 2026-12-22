@@ -1,7 +1,3 @@
-import { createPersonSchema, type NodeRefSchema } from "structured-data-generators";
-
-import { SITE_AUTHOR, SITE_URL } from "#lib/config.ts";
-
 /** robots directives, one per indexing policy. Pages pick a policy; they never spell out directives. */
 export const ROBOTS = {
   default: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
@@ -11,12 +7,3 @@ export const ROBOTS = {
 } as const;
 
 export type Robots = (typeof ROBOTS)[keyof typeof ROBOTS];
-
-export const SITE_OWNER_PERSON_REF = createPersonSchema({
-  "@id": `${SITE_URL}/#person`,
-  name: SITE_AUTHOR,
-  url: SITE_URL,
-});
-
-/** Reference to the WebSite node declared on the home page. */
-export const SITE_WEBSITE_REF: NodeRefSchema = { "@id": `${SITE_URL}/#website` };

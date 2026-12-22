@@ -1,3 +1,5 @@
+import { SITE_URL } from "#lib/config.ts";
+
 export const PAGE_SIZE = 15;
 
 export interface BlogPostMeta {
@@ -23,6 +25,12 @@ export interface BlogPostMeta {
 // loading lives in #lib/blog.server.ts (build-time) and #lib/blog-loader.ts (per-post).
 export const slugFromPath = (path: string): string | undefined =>
   path.split("/").at(-1)?.replace(/\.md$/, "").toLowerCase().replaceAll("_", "-");
+
+/** Path of a post's page, relative to the site root. */
+export const postPath = (slug: string): string => `/blog/${slug}`;
+
+/** Absolute URL of a post's page. */
+export const postURL = (slug: string): string => `${SITE_URL}${postPath(slug)}`;
 
 export const slugifyTag = (tag: string): string =>
   tag

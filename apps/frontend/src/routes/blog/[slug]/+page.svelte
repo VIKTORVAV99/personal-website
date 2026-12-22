@@ -2,7 +2,7 @@
   import type { PageData } from './$types';
   import SEO from '#lib/seo/components/SEO.svelte';
   import { pageTitle } from '#lib/helpers/pageTitle.ts';
-  import { SITE_URL } from '#lib/config.ts';
+  import { postPath, postURL } from '#lib/blog.ts';
   import ChevronLeft from "@lucide/svelte/icons/chevron-left";
   import ChevronRight from "@lucide/svelte/icons/chevron-right";
   import PostDate from '#components/blog/PostDate.svelte';
@@ -13,8 +13,8 @@
 
   let { data }: { data: PageData } = $props();
 
-  const prevURL = $derived(data.nextPost ? `${SITE_URL}/blog/${data.nextPost.slug}` : undefined);
-  const nextURL = $derived(data.prevPost ? `${SITE_URL}/blog/${data.prevPost.slug}` : undefined);
+  const prevURL = $derived(data.nextPost ? postURL(data.nextPost.slug) : undefined);
+  const nextURL = $derived(data.prevPost ? postURL(data.prevPost.slug) : undefined);
 </script>
 
 {#snippet postNavLink(href: string, title: string, direction: 'prev' | 'next')}
@@ -48,7 +48,7 @@
   socialTitle={data.metadata.title}
   description={data.metadata.description}
   type="article"
-  canonicalURL={data.postUrl}
+  canonicalURL={data.canonicalURL}
   structuredData={data.structuredData}
   prevURL={prevURL}
   nextURL={nextURL}
@@ -73,10 +73,10 @@
     <footer class="mt-auto w-full flex flex-col md:flex-row md:justify-between items-center md:items-start gap-4 md:gap-8" aria-label="Post navigation">
       <div class="flex flex-col md:contents gap-4 max-w-2/3">
         {#if data.prevPost}
-          {@render postNavLink(`/blog/${data.prevPost.slug}`, data.prevPost.title, "prev")}
+          {@render postNavLink(postPath(data.prevPost.slug), data.prevPost.title, "prev")}
         {/if}
         {#if data.nextPost}
-          {@render postNavLink(`/blog/${data.nextPost.slug}`, data.nextPost.title, "next")}
+          {@render postNavLink(postPath(data.nextPost.slug), data.nextPost.title, "next")}
         {/if}
       </div>
     </footer>

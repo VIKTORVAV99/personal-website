@@ -8,6 +8,7 @@ import {
   createPlaceSchema,
   createDefinedTermSchema,
   createEducationalCredentialSchema,
+  createImageObjectSchema,
 } from "structured-data-generators";
 
 import portrait from "#images/Viktor_Andersson.jpeg";
@@ -15,13 +16,16 @@ import {
   AUTHOR_FAMILY_NAME,
   AUTHOR_GIVEN_NAME,
   IDENTITY_URLS,
-  SITE_AUTHOR,
+  PORTRAIT_ALT,
   SITE_URL,
   SOCIAL_LINKS,
 } from "#lib/config.ts";
+import { SITE_OWNER_PERSON_REF } from "#lib/seo/nodes.server.ts";
 
 export const electricityMaps = createOrganizationSchema({
+  "@id": `${SITE_URL}/#electricity-maps`,
   name: "Electricity Maps",
+  alternateName: ["ElectricityMap", "EMap", "EMaps"],
   url: "https://www.electricitymaps.com",
   description: "The world's most comprehensive electricity data platform",
   location: createPlaceSchema("Copenhagen", "DK"),
@@ -32,6 +36,7 @@ export const electricityMaps = createOrganizationSchema({
 });
 
 const ikea = createOrganizationSchema({
+  "@id": `${SITE_URL}/#ikea`,
   name: "IKEA",
   url: "https://www.ikea.com",
   location: createPlaceSchema("Älmhult", "SE"),
@@ -39,6 +44,7 @@ const ikea = createOrganizationSchema({
 });
 
 const hh = createCollegeOrUniversitySchema({
+  "@id": `${SITE_URL}/#halmstad-university`,
   name: "Halmstad University",
   url: "https://www.hh.se",
   location: createPlaceSchema("Halmstad", "SE"),
@@ -49,16 +55,23 @@ const hh = createCollegeOrUniversitySchema({
 });
 
 export const PROFILE_DATE_CREATED = new Date("2026-03-20").toISOString();
-export const PROFILE_DATE_MODIFIED = new Date("2026-07-29").toISOString();
+export const PROFILE_DATE_MODIFIED = new Date("2026-12-22").toISOString();
+
+export const PORTRAIT_ID = `${SITE_URL}/#portrait`;
 
 export const siteOwnerPerson = createPersonSchema({
-  "@id": `${SITE_URL}/#person`,
+  ...SITE_OWNER_PERSON_REF,
   mainEntityOfPage: { "@id": `${SITE_URL}/about` },
-  name: SITE_AUTHOR,
+  alternateName: "VIKTORVAV99",
   givenName: AUTHOR_GIVEN_NAME,
   familyName: AUTHOR_FAMILY_NAME,
-  url: SITE_URL,
-  image: `${SITE_URL}${portrait}`,
+  image: createImageObjectSchema({
+    "@id": PORTRAIT_ID,
+    contentUrl: `${SITE_URL}${portrait}`,
+    width: "512 px",
+    height: "512 px",
+    description: PORTRAIT_ALT,
+  }),
   homeLocation: createPlaceSchema("Malmö", "SE"),
   birthPlace: createCountrySchema("Sweden"),
   jobTitle: "Software Engineer",
@@ -120,6 +133,7 @@ export const siteOwnerPerson = createPersonSchema({
       educationalLevel: "Upper secondary",
       datePublished: "2020-06",
       recognizedBy: createHighSchoolSchema({
+        "@id": `${SITE_URL}/#haganasskolan`,
         name: "Haganässkolan",
         location: createPlaceSchema("Älmhult", "SE"),
         sameAs: ["https://www.wikidata.org/wiki/Q89791742"],

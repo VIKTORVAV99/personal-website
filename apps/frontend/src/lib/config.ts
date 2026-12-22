@@ -7,7 +7,12 @@ export const AUTHOR_GIVEN_NAME = "Viktor";
 export const AUTHOR_FAMILY_NAME = "Andersson";
 export const SITE_AUTHOR = `${AUTHOR_GIVEN_NAME} ${AUTHOR_FAMILY_NAME}`;
 
+/** Alt text of the portrait, also its description in the JSON-LD. */
+export const PORTRAIT_ALT = `Portrait of ${SITE_AUTHOR}`;
+
 export const SITE_DESCRIPTION = `Personal website for ${SITE_AUTHOR}, Software Engineer at Electricity Maps and Digital Design and Innovation graduate`;
+
+export const BLOG_URL = `${SITE_URL}/blog`;
 
 /** Blog section description, shared by the listing pages, RSS channel, and llms.txt. */
 export const BLOG_DESCRIPTION = "Thoughts on software engineering, climate tech, and open source";

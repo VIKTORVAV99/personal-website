@@ -1,6 +1,4 @@
 import {
-  createBreadcrumbListSchema,
-  createCollectionPageRefSchema,
   createCollectionPageSchema,
   createDefinedTermSchema,
   createItemListSchema,
@@ -12,7 +10,8 @@ import { getPostsForTag, isTagIndexable, paginatePosts, slugifyTag } from "#lib/
 import { SITE_URL } from "#lib/config.ts";
 import { pageTitle } from "#lib/helpers/pageTitle.ts";
 import { buildPaginationURLs } from "#lib/helpers/paginationURLs.ts";
-import { ROBOTS, SITE_WEBSITE_REF } from "#lib/seo/index.ts";
+import { ROBOTS } from "#lib/seo/index.ts";
+import { pageBreadcrumbs, postRef, SITE_BLOG_REF } from "#lib/seo/nodes.server.ts";
 
 /** Shared load logic for /blog/tag/[tag] and /blog/tag/[tag]/page/[page]. */
 export const loadTagListing = (tag: string, page: number, posts: BlogPostMeta[]) => {
@@ -36,23 +35,23 @@ export const loadTagListing = (tag: string, page: number, posts: BlogPostMeta[])
 
   const description = `Browse ${totalPosts} blog ${totalPosts === 1 ? "post" : "posts"} tagged with "${displayTag}".`;
 
+  const { breadcrumb, breadcrumbList } = pageBreadcrumbs(canonicalURL, SITE_BLOG_REF, {
+    name: `#${displayTag}`,
+  });
+
   const structuredData = [
     createCollectionPageSchema({
+      "@id": canonicalURL,
       inLanguage: "en",
       name: `Posts tagged "${displayTag}"`,
       description,
       url: canonicalURL,
-      mainEntity: createItemListSchema(
-        paginated.pagedPosts.map((p) => `${SITE_URL}/blog/${p.slug}`),
-      ),
-      isPartOf: [createCollectionPageRefSchema(`${SITE_URL}/blog`), SITE_WEBSITE_REF],
+      mainEntity: createItemListSchema(paginated.pagedPosts.map(postRef)),
+      isPartOf: SITE_BLOG_REF,
       about: createDefinedTermSchema({ name: displayTag }),
+      breadcrumb,
     }),
-    createBreadcrumbListSchema([
-      { name: "Home", url: SITE_URL },
-      { name: "Blog", url: `${SITE_URL}/blog` },
-      { name: `#${displayTag}` },
-    ]),
+    breadcrumbList,
   ];
 
   return {
