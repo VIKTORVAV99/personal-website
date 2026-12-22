@@ -8,6 +8,7 @@ import {
   createPlaceSchema,
   createDefinedTermSchema,
   createEducationalCredentialSchema,
+  createImageObjectSchema,
 } from "structured-data-generators";
 
 import portrait from "#images/Viktor_Andersson.jpeg";
@@ -49,16 +50,24 @@ const hh = createCollegeOrUniversitySchema({
 });
 
 export const PROFILE_DATE_CREATED = new Date("2026-03-20").toISOString();
-export const PROFILE_DATE_MODIFIED = new Date("2026-07-29").toISOString();
+export const PROFILE_DATE_MODIFIED = new Date("2026-12-22").toISOString();
+
+export const PORTRAIT_ID = `${SITE_URL}/#portrait`;
 
 export const siteOwnerPerson = createPersonSchema({
   "@id": `${SITE_URL}/#person`,
   mainEntityOfPage: { "@id": `${SITE_URL}/about` },
   name: SITE_AUTHOR,
+  alternateName: "VIKTORVAV99",
   givenName: AUTHOR_GIVEN_NAME,
   familyName: AUTHOR_FAMILY_NAME,
   url: SITE_URL,
-  image: `${SITE_URL}${portrait}`,
+  image: createImageObjectSchema({
+    "@id": PORTRAIT_ID,
+    contentUrl: `${SITE_URL}${portrait}`,
+    width: "512 px",
+    height: "512 px",
+  }),
   homeLocation: createPlaceSchema("Malmö", "SE"),
   birthPlace: createCountrySchema("Sweden"),
   jobTitle: "Software Engineer",

@@ -3,7 +3,7 @@ import {
   createCollectionPageRefSchema,
   createCollectionPageSchema,
   createDefinedTermSchema,
-  createItemListSchema,
+  createUrlItemListSchema,
 } from "structured-data-generators";
 
 import type { BlogPostMeta } from "#lib/blog.ts";
@@ -42,7 +42,7 @@ export const loadTagListing = (tag: string, page: number, posts: BlogPostMeta[])
       name: `Posts tagged "${displayTag}"`,
       description,
       url: canonicalURL,
-      mainEntity: createItemListSchema(
+      mainEntity: createUrlItemListSchema(
         paginated.pagedPosts.map((p) => `${SITE_URL}/blog/${p.slug}`),
       ),
       isPartOf: [createCollectionPageRefSchema(`${SITE_URL}/blog`), SITE_WEBSITE_REF],

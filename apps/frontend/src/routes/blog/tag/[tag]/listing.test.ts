@@ -31,11 +31,11 @@ describe("loadTagListing", () => {
     const data = loadTagListing("vite", 2, posts);
     const mainEntity = (
       data.structuredData[0] as {
-        mainEntity: { numberOfItems: number; itemListElement: { item: string }[] };
+        mainEntity: { numberOfItems: number; itemListElement: { url: string }[] };
       }
     ).mainEntity;
     expect(mainEntity.numberOfItems).toBe(1);
-    expect(mainEntity.itemListElement.map((el) => el.item)).toEqual([
+    expect(mainEntity.itemListElement.map((el) => el.url)).toEqual([
       `https://viktor.andersson.tech/blog/vite-${PAGE_SIZE}`,
     ]);
   });

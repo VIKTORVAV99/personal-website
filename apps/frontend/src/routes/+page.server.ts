@@ -12,6 +12,7 @@ const structuredData = [
     inLanguage: "en",
     "@id": SITE_WEBSITE_REF["@id"],
     name: SITE_AUTHOR,
+    alternateName: "viktor.andersson.tech",
     url: SITE_URL,
     description: SITE_DESCRIPTION,
     author: SITE_OWNER_PERSON_REF,

@@ -1,5 +1,9 @@
 import { env } from "cloudflare:workers";
-import { createBreadcrumbListSchema, createWebPageSchema } from "structured-data-generators";
+import {
+  createBreadcrumbListSchema,
+  createNodeRef,
+  createWebPageSchema,
+} from "structured-data-generators";
 
 import { fetchActivityServer } from "#lib/api.ts";
 import { SITE_URL } from "#lib/config.ts";
@@ -14,13 +18,22 @@ export const prerender = false;
 
 const description = "A live feed of my recently merged pull requests and opened issues.";
 
+const pageUrl = `${SITE_URL}/activity`;
+const breadcrumbId = `${pageUrl}#breadcrumb`;
+
 const structuredData = [
   createWebPageSchema({
-    "@id": `${SITE_URL}/activity`,
-    url: `${SITE_URL}/activity`,
+    "@id": pageUrl,
+    url: pageUrl,
+    name: "Activity",
+    description,
+    inLanguage: "en",
     isPartOf: SITE_WEBSITE_REF,
+    breadcrumb: createNodeRef(breadcrumbId),
   }),
-  createBreadcrumbListSchema([{ name: "Home", url: SITE_URL }, { name: "Activity" }]),
+  createBreadcrumbListSchema([{ name: "Home", url: SITE_URL }, { name: "Activity" }], {
+    "@id": breadcrumbId,
+  }),
 ];
 
 export const load = (async ({ isDataRequest }) => {

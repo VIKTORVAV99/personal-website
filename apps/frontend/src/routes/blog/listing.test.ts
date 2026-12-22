@@ -4,6 +4,7 @@ import type { BlogPostMeta } from "#lib/blog.ts";
 
 import { PAGE_SIZE } from "#lib/blog.ts";
 import { SITE_URL } from "#lib/config.ts";
+import { postId, SITE_BLOG_ID, SITE_BLOG_REF } from "#lib/seo/index.ts";
 
 import { makePost } from "../../tests/fixtures/posts";
 import { loadBlogListing } from "./listing";
@@ -14,7 +15,7 @@ const posts = (count: number): BlogPostMeta[] =>
 const itemListOf = (data: ReturnType<typeof loadBlogListing>) =>
   (
     data.structuredData[0] as {
-      mainEntity: { numberOfItems: number; itemListElement: { item: string }[] };
+      mainEntity: { numberOfItems: number; itemListElement: { url: string }[] };
     }
   ).mainEntity;
 
@@ -24,12 +25,42 @@ describe("loadBlogListing", () => {
 
     const page1 = itemListOf(loadBlogListing(1, all));
     expect(page1.numberOfItems).toBe(PAGE_SIZE);
-    expect(page1.itemListElement[0].item).toBe(`${SITE_URL}/blog/post-0`);
+    expect(page1.itemListElement[0].url).toBe(`${SITE_URL}/blog/post-0`);
 
     const page2 = itemListOf(loadBlogListing(2, all));
     expect(page2.numberOfItems).toBe(1);
-    expect(page2.itemListElement.map((el) => el.item)).toEqual([
+    expect(page2.itemListElement.map((el) => el.url)).toEqual([
       `${SITE_URL}/blog/post-${PAGE_SIZE}`,
     ]);
+  });
+
+  it("identifies each page by its canonical URL and points it at the one blog", () => {
+    const all = posts(PAGE_SIZE + 1);
+    const pageUrls = [`${SITE_URL}/blog`, `${SITE_URL}/blog/page/2`];
+
+    for (const [i, url] of pageUrls.entries()) {
+      const [page, blog] = loadBlogListing(i + 1, all).structuredData;
+      expect(page).toMatchObject({ "@id": url, url, about: { "@id": SITE_BLOG_ID } });
+      expect(blog).toMatchObject(SITE_BLOG_REF);
+    }
+  });
+
+  it("lists the current page's posts in the Blog node", () => {
+    const all = posts(PAGE_SIZE + 1);
+    const slug = `post-${PAGE_SIZE}`;
+
+    expect(loadBlogListing(2, all).structuredData[1]).toMatchObject({
+      "@type": "Blog",
+      blogPost: [
+        {
+          "@type": "BlogPosting",
+          "@id": postId(slug),
+          headline: slug,
+          description: slug,
+          datePublished: "2026-01-01T00:00:00.000Z",
+          url: `${SITE_URL}/blog/${slug}`,
+        },
+      ],
+    });
   });
 });
