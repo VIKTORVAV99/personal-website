@@ -7,7 +7,7 @@ import {
 
 import { fetchActivityServer } from "#lib/api.ts";
 import { SITE_URL } from "#lib/config.ts";
-import { SITE_WEBSITE_REF } from "#lib/seo/nodes.server.ts";
+import { SITE_OWNER_PERSON_REF, SITE_WEBSITE_REF } from "#lib/seo/nodes.server.ts";
 
 import type { PageServerLoad } from "./$types";
 
@@ -29,6 +29,7 @@ const structuredData = [
     description,
     inLanguage: "en",
     isPartOf: SITE_WEBSITE_REF,
+    about: SITE_OWNER_PERSON_REF,
     breadcrumb,
   }),
   createBreadcrumbListSchema([{ name: "Home", url: SITE_URL }, { name: "Activity" }], breadcrumb),

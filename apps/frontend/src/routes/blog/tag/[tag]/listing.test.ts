@@ -51,6 +51,18 @@ describe("loadTagListing", () => {
     expect(page).toMatchObject({ "@type": "CollectionPage", isPartOf: SITE_BLOG_REF });
   });
 
+  it("identifies each page by its canonical URL and links it to its own breadcrumbs", () => {
+    const posts = postsTagged("vite", PAGE_SIZE + 1);
+    const tagURL = "https://viktor.andersson.tech/blog/tag/vite";
+
+    for (const [i, url] of [tagURL, `${tagURL}/page/2`].entries()) {
+      const [page, breadcrumbs] = loadTagListing("vite", i + 1, posts).structuredData;
+      const id = `${url}#breadcrumb`;
+      expect(page).toMatchObject({ "@id": url, url, breadcrumb: { "@id": id } });
+      expect(breadcrumbs).toMatchObject({ "@type": "BreadcrumbList", "@id": id });
+    }
+  });
+
   it("titles page 1 without a page number and later pages with one", () => {
     const posts = postsTagged("vite", 1);
     expect(loadTagListing("vite", 1, posts).title).toBe("#vite | Viktor Andersson");

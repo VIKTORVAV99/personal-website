@@ -3,6 +3,7 @@ import {
   createCollectionPageSchema,
   createDefinedTermSchema,
   createItemListSchema,
+  createNodeRef,
 } from "structured-data-generators";
 
 import type { BlogPostMeta } from "#lib/blog.ts";
@@ -36,8 +37,11 @@ export const loadTagListing = (tag: string, page: number, posts: BlogPostMeta[])
 
   const description = `Browse ${totalPosts} blog ${totalPosts === 1 ? "post" : "posts"} tagged with "${displayTag}".`;
 
+  const breadcrumb = createNodeRef(`${canonicalURL}#breadcrumb`);
+
   const structuredData = [
     createCollectionPageSchema({
+      "@id": canonicalURL,
       inLanguage: "en",
       name: `Posts tagged "${displayTag}"`,
       description,
@@ -45,12 +49,16 @@ export const loadTagListing = (tag: string, page: number, posts: BlogPostMeta[])
       mainEntity: createItemListSchema(paginated.pagedPosts.map(postRef)),
       isPartOf: SITE_BLOG_REF,
       about: createDefinedTermSchema({ name: displayTag }),
+      breadcrumb,
     }),
-    createBreadcrumbListSchema([
-      { name: "Home", url: SITE_URL },
-      { name: "Blog", url: `${SITE_URL}/blog` },
-      { name: `#${displayTag}` },
-    ]),
+    createBreadcrumbListSchema(
+      [
+        { name: "Home", url: SITE_URL },
+        { name: "Blog", url: `${SITE_URL}/blog` },
+        { name: `#${displayTag}` },
+      ],
+      breadcrumb,
+    ),
   ];
 
   return {

@@ -11,7 +11,8 @@ import { loadPost } from "./post";
 
 const load = (overrides: Partial<BlogPostMeta> = {}) => {
   const data = loadPost("a-post", [makePost({ slug: "a-post", ...overrides })]);
-  return { image: data.image, article: JSON.parse(toJsonLd(data.structuredData[0])) };
+  const [article, breadcrumbs] = data.structuredData.map((node) => JSON.parse(toJsonLd(node)));
+  return { image: data.image, article, breadcrumbs };
 };
 
 describe("loadPost", () => {
@@ -23,6 +24,18 @@ describe("loadPost", () => {
 
   it("makes the article part of the blog", () => {
     expect(load().article.isPartOf).toEqual(SITE_BLOG_REF);
+  });
+
+  it("links the post's page to its breadcrumbs", () => {
+    const { article, breadcrumbs } = load();
+    const url = `${SITE_URL}/blog/a-post`;
+    const id = `${url}#breadcrumb`;
+    expect(article.mainEntityOfPage).toEqual({
+      "@type": "WebPage",
+      "@id": url,
+      breadcrumb: { "@id": id },
+    });
+    expect(breadcrumbs).toMatchObject({ "@type": "BreadcrumbList", "@id": id });
   });
 
   it("sets no image when the post has none, which leaves og:image to the SEO component", () => {

@@ -2,6 +2,7 @@ import { error } from "@sveltejs/kit";
 import {
   createArticleSchema,
   createBreadcrumbListSchema,
+  createNodeRef,
   createWebPageSchema,
 } from "structured-data-generators";
 
@@ -21,6 +22,7 @@ export const loadPost = (slug: string, posts: BlogPostMeta[] = getAllPosts()) =>
   // Build the canonical from the post's own slug, not the param, so a
   // mixed-case request can never become its own canonical URL.
   const canonicalURL = postURL(post.slug);
+  const breadcrumb = createNodeRef(`${canonicalURL}#breadcrumb`);
   const datePublished = new Date(post.date).toISOString();
   const dateModified = new Date(post.last_updated || post.date).toISOString();
 
@@ -58,17 +60,20 @@ export const loadPost = (slug: string, posts: BlogPostMeta[] = getAllPosts()) =>
         author: SITE_OWNER_PERSON_REF,
         publisher: SITE_OWNER_PERSON_REF,
         keywords: post.tags,
-        mainEntityOfPage: createWebPageSchema({ "@id": canonicalURL }),
+        mainEntityOfPage: createWebPageSchema({ "@id": canonicalURL, breadcrumb }),
         isPartOf: SITE_BLOG_REF,
         image,
         wordCount: post.wordCount,
         timeRequired: `PT${post.readingTime}M`,
       }),
-      createBreadcrumbListSchema([
-        { name: "Home", url: SITE_URL },
-        { name: "Blog", url: `${SITE_URL}/blog` },
-        { name: post.title },
-      ]),
+      createBreadcrumbListSchema(
+        [
+          { name: "Home", url: SITE_URL },
+          { name: "Blog", url: `${SITE_URL}/blog` },
+          { name: post.title },
+        ],
+        breadcrumb,
+      ),
     ],
     prevPost,
     nextPost,

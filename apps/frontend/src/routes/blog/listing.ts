@@ -31,6 +31,8 @@ export const loadBlogListing = (page: number, posts: BlogPostMeta[] = getAllPost
     paginated.totalPages,
   );
 
+  const breadcrumb = createNodeRef(`${canonicalURL}#breadcrumb`);
+
   const structuredData = [
     createCollectionPageSchema({
       "@id": canonicalURL,
@@ -43,6 +45,7 @@ export const loadBlogListing = (page: number, posts: BlogPostMeta[] = getAllPost
       ),
       isPartOf: SITE_WEBSITE_REF,
       about: createNodeRef(SITE_BLOG_ID),
+      breadcrumb,
     }),
     createBlogSchema({
       ...SITE_BLOG_REF,
@@ -51,7 +54,7 @@ export const loadBlogListing = (page: number, posts: BlogPostMeta[] = getAllPost
       author: SITE_OWNER_PERSON_REF,
       blogPost: paginated.pagedPosts.map(postRef),
     }),
-    createBreadcrumbListSchema([{ name: "Home", url: SITE_URL }, { name: "Blog" }]),
+    createBreadcrumbListSchema([{ name: "Home", url: SITE_URL }, { name: "Blog" }], breadcrumb),
   ];
 
   return {

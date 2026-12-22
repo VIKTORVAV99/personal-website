@@ -43,6 +43,18 @@ describe("loadBlogListing", () => {
     }
   });
 
+  it("links each page to its own breadcrumbs", () => {
+    const all = posts(PAGE_SIZE + 1);
+    const pageUrls = [`${SITE_URL}/blog`, `${SITE_URL}/blog/page/2`];
+
+    for (const [i, url] of pageUrls.entries()) {
+      const [page, , breadcrumbs] = loadBlogListing(i + 1, all).structuredData;
+      const id = `${url}#breadcrumb`;
+      expect(page).toMatchObject({ breadcrumb: { "@id": id } });
+      expect(breadcrumbs).toMatchObject({ "@type": "BreadcrumbList", "@id": id });
+    }
+  });
+
   it("lists the current page's posts in the Blog node", () => {
     const all = posts(PAGE_SIZE + 1);
     const slug = `post-${PAGE_SIZE}`;
