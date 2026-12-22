@@ -23,7 +23,7 @@ export const SITE_WEBSITE_REF = createWebSiteSchema({
   url: SITE_URL,
 });
 
-export const SITE_BLOG_ID = `${SITE_URL}/#blog`;
+export const SITE_BLOG_ID = `${SITE_URL}/blog#blog`;
 
 /** Slim version of the Blog node declared on the blog listing pages. */
 export const SITE_BLOG_REF = createBlogSchema({
