@@ -12,7 +12,7 @@ apps/
 
 ## Prerequisites
 
-- [Bun](https://bun.sh) v1+
+- [Bun](https://bun.sh) 1.5+
 
 ## Getting Started
 

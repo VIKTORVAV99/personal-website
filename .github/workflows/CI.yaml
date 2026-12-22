@@ -71,6 +71,17 @@ jobs:
         run: cd apps/frontend && bunx svelte-kit sync
       - name: Test
         run: bun run test:unit
+  dedupe-dependencies:
+    name: Dedupe Dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+      - name: Check for duplicate versions
+        run: bun dedupe --check
   build:
     name: Build
     runs-on: ubuntu-latest
@@ -78,6 +89,7 @@ jobs:
       - oxlint
       - svelte-check
       - test
+      - dedupe-dependencies
     timeout-minutes: 5
     steps:
       - name: Checkout
