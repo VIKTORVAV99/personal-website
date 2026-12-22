@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { BlogPostMeta } from "#lib/blog.ts";
+  import { postPath, type BlogPostMeta } from "#lib/blog.ts";
   import { pageURL } from "#lib/helpers/paginationURLs.ts";
   import type { LucideIcon } from "@lucide/svelte";
   import ChevronLeft from "@lucide/svelte/icons/chevron-left";
@@ -25,7 +25,7 @@
   <li>
     <article class="flex flex-col gap-2">
       <h2 class="w-fit">
-        <a href="/blog/{post.slug}" data-sveltekit-preload-data="tap" class="text-surface-100 hover:text-accent transition-colors">
+        <a href={postPath(post.slug)} data-sveltekit-preload-data="tap" class="text-surface-100 hover:text-accent transition-colors">
           {post.title}
         </a>
       </h2>

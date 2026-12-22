@@ -7,6 +7,7 @@ import {
 
 import type { BlogPostMeta } from "#lib/blog.ts";
 
+import { postURL } from "#lib/blog.ts";
 import { SITE_AUTHOR, SITE_URL } from "#lib/config.ts";
 
 export const SITE_OWNER_PERSON_REF = createPersonSchema({
@@ -33,7 +34,7 @@ export const SITE_BLOG_REF = createBlogSchema({
 
 /** Slim version of the BlogPosting node declared on the post's page. */
 export const postRef = (post: BlogPostMeta) => {
-  const url = `${SITE_URL}/blog/${post.slug}`;
+  const url = postURL(post.slug);
   return createArticleSchema({
     "@id": `${url}#article`,
     headline: post.title,

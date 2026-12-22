@@ -8,7 +8,7 @@ import {
 
 import type { BlogPostMeta } from "#lib/blog.ts";
 
-import { getPostsForTag, isTagIndexable, paginatePosts, slugifyTag } from "#lib/blog.ts";
+import { getPostsForTag, isTagIndexable, paginatePosts, postURL, slugifyTag } from "#lib/blog.ts";
 import { SITE_URL } from "#lib/config.ts";
 import { pageTitle } from "#lib/helpers/pageTitle.ts";
 import { buildPaginationURLs } from "#lib/helpers/paginationURLs.ts";
@@ -43,9 +43,7 @@ export const loadTagListing = (tag: string, page: number, posts: BlogPostMeta[])
       name: `Posts tagged "${displayTag}"`,
       description,
       url: canonicalURL,
-      mainEntity: createUrlItemListSchema(
-        paginated.pagedPosts.map((p) => `${SITE_URL}/blog/${p.slug}`),
-      ),
+      mainEntity: createUrlItemListSchema(paginated.pagedPosts.map((p) => postURL(p.slug))),
       isPartOf: [createCollectionPageRefSchema(`${SITE_URL}/blog`), SITE_WEBSITE_REF],
       about: createDefinedTermSchema({ name: displayTag }),
     }),

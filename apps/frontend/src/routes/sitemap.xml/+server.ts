@@ -2,7 +2,7 @@ export const prerender = true;
 import type { BlogPostMeta } from "#lib/blog.ts";
 
 import { getAllPosts } from "#lib/blog.server.ts";
-import { getAllTagSlugs, getPostsForTag, isTagIndexable } from "#lib/blog.ts";
+import { getAllTagSlugs, getPostsForTag, isTagIndexable, postPath } from "#lib/blog.ts";
 import { SITE_URL } from "#lib/config.ts";
 import { formatDate } from "#lib/helpers/formatDate.ts";
 import { SITE_PAGES } from "#lib/pages.ts";
@@ -68,7 +68,7 @@ export const GET = async () => {
   const allPosts = getAllPosts();
 
   const blogPages = allPosts.map((post) => ({
-    path: `/blog/${post.slug}`,
+    path: postPath(post.slug),
     priority: "0.7",
     changefreq: "monthly",
     lastmod: postLastmod(post),

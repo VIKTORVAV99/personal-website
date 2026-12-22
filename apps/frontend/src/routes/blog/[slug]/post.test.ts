@@ -6,15 +6,15 @@ import type { BlogPostMeta } from "#lib/blog.ts";
 import { SITE_URL } from "#lib/config.ts";
 import { postRef, SITE_BLOG_REF } from "#lib/seo/nodes.server.ts";
 
-import { _loadPost } from "../../routes/blog/[slug]/+page.server.ts";
-import { makePost } from "../fixtures/posts";
+import { makePost } from "../../../tests/fixtures/posts";
+import { loadPost } from "./post";
 
 const load = (overrides: Partial<BlogPostMeta> = {}) => {
-  const data = _loadPost("a-post", [makePost({ slug: "a-post", ...overrides })]);
+  const data = loadPost("a-post", [makePost({ slug: "a-post", ...overrides })]);
   return { image: data.image, article: JSON.parse(toJsonLd(data.structuredData[0])) };
 };
 
-describe("/blog/[slug] load", () => {
+describe("loadPost", () => {
   it("extends the node the blog listing shows for the same post", () => {
     const { article } = load();
     expect(article["@id"]).toBe(`${SITE_URL}/blog/a-post#article`);

@@ -1,5 +1,6 @@
 export const prerender = true;
 import { getAllPosts } from "#lib/blog.server.ts";
+import { postURL } from "#lib/blog.ts";
 import { SITE_AUTHOR, SITE_URL, SITE_DESCRIPTION } from "#lib/config.ts";
 import { SITE_PAGES, RESOURCE_LINKS, type SiteLink } from "#lib/pages.ts";
 
@@ -42,7 +43,7 @@ ${_linkList(_optionalLinks)}
 export const GET = async () => {
   const blogLinks = getAllPosts().map((post) => ({
     title: post.title,
-    url: `${SITE_URL}/blog/${post.slug}`,
+    url: postURL(post.slug),
     description: post.description,
   }));
 

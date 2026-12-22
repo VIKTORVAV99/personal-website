@@ -9,7 +9,7 @@ import {
 import type { BlogPostMeta } from "#lib/blog.ts";
 
 import { getAllPosts } from "#lib/blog.server.ts";
-import { paginatePosts } from "#lib/blog.ts";
+import { paginatePosts, postURL } from "#lib/blog.ts";
 import { BLOG_DESCRIPTION, SITE_URL } from "#lib/config.ts";
 import { buildPaginationURLs } from "#lib/helpers/paginationURLs.ts";
 import {
@@ -37,9 +37,7 @@ export const loadBlogListing = (page: number, posts: BlogPostMeta[] = getAllPost
       name: "Blog",
       description: BLOG_DESCRIPTION,
       url: canonicalURL,
-      mainEntity: createUrlItemListSchema(
-        paginated.pagedPosts.map((p) => `${SITE_URL}/blog/${p.slug}`),
-      ),
+      mainEntity: createUrlItemListSchema(paginated.pagedPosts.map((p) => postURL(p.slug))),
       isPartOf: SITE_WEBSITE_REF,
       about: createNodeRef(SITE_BLOG_ID),
     }),

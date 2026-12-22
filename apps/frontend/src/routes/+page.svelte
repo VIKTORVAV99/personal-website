@@ -4,6 +4,7 @@
   import ProfileCard from "#components/ProfileCard.svelte";
   import SEO from "#lib/seo/components/SEO.svelte";
   import Highlight from "#components/Highlight.svelte";
+  import { postPath } from "#lib/blog.ts";
   import { SITE_AUTHOR, SITE_DESCRIPTION } from "#lib/config.ts";
   import { SITE_PAGES } from "#lib/pages.ts";
 
@@ -36,7 +37,7 @@
         {@render treeLink("/blog", "blog/")}
         <ul class="tree">
           {#each blogPosts as post}
-            <li>{@render treeLink(`/blog/${post.slug}`, post.title)}</li>
+            <li>{@render treeLink(postPath(post.slug), post.title)}</li>
           {/each}
           <li>{@render treeLink("/blog", "...")}</li>
         </ul>

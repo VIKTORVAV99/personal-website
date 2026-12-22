@@ -1,5 +1,6 @@
 export const prerender = true;
 import { getAllPosts } from "#lib/blog.server.ts";
+import { postURL } from "#lib/blog.ts";
 import { BLOG_DESCRIPTION, SITE_AUTHOR, SITE_URL } from "#lib/config.ts";
 
 interface RssItem {
@@ -53,7 +54,7 @@ export const GET = async () => {
 
   const items = posts.map((post) => ({
     title: post.title,
-    link: `${SITE_URL}/blog/${post.slug}`,
+    link: postURL(post.slug),
     description: post.description,
     pubDate: new Date(post.date).toUTCString(),
   }));
