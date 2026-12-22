@@ -1,11 +1,12 @@
 <script lang="ts">
-  import type { PageData } from "./$types";
-  import TitleText from "#components/TitleText.svelte";
-  import ProfileCard from "#components/ProfileCard.svelte";
-  import SEO from "#lib/seo/components/SEO.svelte";
   import Highlight from "#components/Highlight.svelte";
+  import ProfileCard from "#components/ProfileCard.svelte";
+  import TitleText from "#components/TitleText.svelte";
   import { SITE_AUTHOR, SITE_DESCRIPTION } from "#lib/config.ts";
   import { SITE_PAGES } from "#lib/pages.ts";
+  import SEO from "#lib/seo/components/SEO.svelte";
+
+  import type { PageData } from "./$types";
 
   let { data }: { data: PageData } = $props();
 
@@ -15,8 +16,10 @@
 
 {#snippet treeLink(href: string, label: string)}<a
     {href}
-    class="link-plain hover:underline underline-offset-4">{label}</a
-  >{/snippet}
+    class="link-plain underline-offset-4 hover:underline"
+  >
+    {label}
+  </a>{/snippet}
 
 <SEO
   title={`${SITE_AUTHOR} - Software Engineer`}
@@ -26,7 +29,7 @@
 <div class="page-container">
   <TitleText path="" subtitle="Welcome" />
   <ProfileCard as="h1" />
-  <nav aria-label="Site map" class="font-mono text-lg leading-tight w-full">
+  <nav aria-label="Site map" class="w-full font-mono text-lg leading-tight">
     <span><Highlight>~</Highlight>/</span>
     <ul class="tree">
       {#each treePages as page}

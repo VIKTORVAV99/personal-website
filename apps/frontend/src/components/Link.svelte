@@ -1,7 +1,8 @@
 <script lang="ts">
-  import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
   import type { Snippet } from "svelte";
   import type { HTMLAnchorAttributes } from "svelte/elements";
+
+  import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 
   let {
     href,
@@ -13,9 +14,7 @@
     ...restProps
   }: HTMLAnchorAttributes & { mono?: boolean; children: Snippet } = $props();
 
-  const isExternal = $derived(
-    href?.startsWith("http://") || href?.startsWith("https://"),
-  );
+  const isExternal = $derived(href?.startsWith("http://") || href?.startsWith("https://"));
 
   const target = $derived(targetProp ?? (isExternal ? "_blank" : undefined));
 
@@ -32,8 +31,8 @@
   {target}
   {rel}
   class={[
-    'inline-flex items-center gap-0.5 hover:text-accent transition-colors',
-    mono && 'font-mono',
+    "hover:text-accent inline-flex items-center gap-0.5 transition-colors",
+    mono && "font-mono",
     className,
   ]}
   {...restProps}

@@ -1,20 +1,22 @@
 <script lang="ts">
-  import iconSVG from "#lib/assets/favicon.svg";
-  import appleTouchIcon from "#lib/assets/apple-touch-icon.png";
-  import icon48 from "#lib/assets/icon-48x48.png";
-  import icon96 from "#lib/assets/icon-96x96.png";
-  import "../app.css";
-  import Menu from "@lucide/svelte/icons/menu";
   import { afterNavigate } from "$app/navigation";
   import { page, navigating } from "$app/state";
-  import Footer from "#components/Footer.svelte";
-  import Highlight from "#components/Highlight.svelte";
-  import { SITE_AUTHOR, SITE_URL } from "#lib/config.ts";
-  import { SITE_PAGES } from "#lib/pages.ts";
+  import Menu from "@lucide/svelte/icons/menu";
   import { type Snippet } from "svelte";
-  import { motion } from "#lib/motion.ts";
+
+  import "../app.css";
   import { cubicOut } from "svelte/easing";
   import { fade } from "svelte/transition";
+
+  import Footer from "#components/Footer.svelte";
+  import Highlight from "#components/Highlight.svelte";
+  import appleTouchIcon from "#lib/assets/apple-touch-icon.png";
+  import iconSVG from "#lib/assets/favicon.svg";
+  import icon48 from "#lib/assets/icon-48x48.png";
+  import icon96 from "#lib/assets/icon-96x96.png";
+  import { SITE_AUTHOR, SITE_URL } from "#lib/config.ts";
+  import { motion } from "#lib/motion.ts";
+  import { SITE_PAGES } from "#lib/pages.ts";
 
   const links = SITE_PAGES.map((page) => ({
     href: page.path || "/",
@@ -70,7 +72,7 @@
   {#each links as link}
     <a
       href={link.href}
-      class="text-lg md:text-center whitespace-nowrap max-md:py-2 max-md:px-4 rounded-full underline-offset-4 font-medium min-w-20"
+      class="min-w-20 rounded-full text-lg font-medium whitespace-nowrap underline-offset-4 max-md:px-4 max-md:py-2 md:text-center"
       aria-label={link.label}
       aria-current={isActive(link.href) ? "page" : undefined}
     >
@@ -107,45 +109,45 @@
 {/if}
 
 <!-- #region Header -->
-  <a
-    href="#main-content"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 rounded-full glass-surface font-mono text-sm focus-visible:-outline-offset-4"
-  >
-    Skip to content
-  </a>
-  <!-- Padding instead of margin: w-full plus horizontal margins would
+<a
+  href="#main-content"
+  class="glass-surface sr-only rounded-full font-mono text-sm focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus-visible:-outline-offset-4"
+>
+  Skip to content
+</a>
+<!-- Padding instead of margin: w-full plus horizontal margins would
        overflow the viewport on browsers with classic scrollbars -->
-  <header class="sticky top-0 z-10 w-full p-4">
-    <!-- Desktop nav -->
+<header class="sticky top-0 z-10 w-full p-4">
+  <!-- Desktop nav -->
+  <nav
+    aria-label="Main"
+    class="page-width glass-surface hidden items-center justify-evenly gap-4 rounded-full px-4 py-4 font-mono md:flex lg:gap-8 lg:px-8"
+  >
+    {@render navbarLinks()}
+  </nav>
+  <!-- Mobile nav -->
+  <details class="relative md:hidden" bind:open bind:this={mobileMenu}>
+    <summary
+      aria-label="Navigation menu"
+      class="glass-surface text-surface-50 w-fit cursor-pointer list-none rounded-full p-3 focus-visible:-outline-offset-4"
+    >
+      <Menu size={24} />
+    </summary>
     <nav
       aria-label="Main"
-      class="hidden md:flex font-mono page-width justify-evenly items-center gap-4 lg:gap-8 py-4 px-4 lg:px-8 rounded-full glass-surface"
+      class="glass-surface absolute top-full z-50 mt-2 flex flex-col justify-start gap-1 rounded-2xl px-4 py-4 font-mono"
     >
       {@render navbarLinks()}
     </nav>
-    <!-- Mobile nav -->
-    <details class="relative md:hidden" bind:open bind:this={mobileMenu}>
-      <summary
-        aria-label="Navigation menu"
-        class="list-none cursor-pointer rounded-full glass-surface p-3 text-surface-50 w-fit focus-visible:-outline-offset-4"
-      >
-        <Menu size={24} />
-      </summary>
-      <nav
-        aria-label="Main"
-        class="absolute flex flex-col gap-1 justify-start top-full mt-2 z-50 rounded-2xl glass-surface py-4 px-4 font-mono"
-      >
-        {@render navbarLinks()}
-      </nav>
-    </details>
-  </header>
-  <!-- #endregion -->
-  <!-- #region Main -->
-  <main id="main-content" tabindex="-1" class="flex-1 flex page-gutters flex-col outline-none">
-    {@render children()}
-  </main>
-  <!-- #endregion -->
-  <Footer />
+  </details>
+</header>
+<!-- #endregion -->
+<!-- #region Main -->
+<main id="main-content" tabindex="-1" class="page-gutters flex flex-1 flex-col outline-none">
+  {@render children()}
+</main>
+<!-- #endregion -->
+<Footer />
 
 <style>
   .nav-progress {

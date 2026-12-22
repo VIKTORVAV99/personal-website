@@ -9,9 +9,11 @@
   <enhanced:img
     src={portrait}
     alt={PORTRAIT_ALT}
-    class="rounded-full w-10 h-10 object-cover"
+    class="h-10 w-10 rounded-full object-cover"
     fetchpriority="high"
   />
-  <a href="/" class="text-base text-surface-100 hover:text-accent transition-colors font-medium">{SITE_AUTHOR}</a>
+  <a href="/" class="text-surface-100 hover:text-accent text-base font-medium transition-colors">
+    {SITE_AUTHOR}
+  </a>
 </div>
 <hr class="border-surface-700" />

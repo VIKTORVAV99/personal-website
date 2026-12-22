@@ -1,5 +1,6 @@
 <script lang="ts">
   import { version } from "$app/env";
+
   import Highlight from "#components/Highlight.svelte";
   import Link from "#components/Link.svelte";
   import { LICENSE_URL, SITE_AUTHOR, SOCIAL_LINKS } from "#lib/config.ts";
@@ -13,7 +14,7 @@
   <span class="text-surface-300" aria-hidden="true"><Highlight>~</Highlight> $ {command}</span>
 {/snippet}
 
-<footer class="w-full page-gutters mt-8 mb-2">
+<footer class="page-gutters mt-8 mb-2 w-full">
   <div class="page-width flex flex-col gap-4 font-mono text-sm">
     <hr class="border-surface-700" />
 
@@ -30,10 +31,11 @@
 
     <div class="flex flex-col gap-1">
       {@render prompt("cat LICENSE")}
-      <p class="flex flex-wrap items-center gap-x-2 text-surface-100">
+      <p class="text-surface-100 flex flex-wrap items-center gap-x-2">
         <span>
           <Link href={LICENSE_URL} rel="license" aria-label="MIT license">MIT</Link>
-          &copy; {CURRENT_YEAR} {SITE_AUTHOR}
+          &copy; {CURRENT_YEAR}
+          {SITE_AUTHOR}
         </span>
         <span class="text-surface-300 whitespace-nowrap">
           <span class="sr-only">Build</span>

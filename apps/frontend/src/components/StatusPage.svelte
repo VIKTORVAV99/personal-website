@@ -19,7 +19,7 @@
 
 <div class="flex w-full flex-1 flex-col items-center justify-center gap-6 text-center">
   <div
-    class="flex h-24 w-24 items-center justify-center rounded-full bg-error-900/20 text-error-500"
+    class="bg-error-900/20 text-error-500 flex h-24 w-24 items-center justify-center rounded-full"
   >
     <Icon size={48} />
   </div>
@@ -35,7 +35,7 @@
 
   <a
     {href}
-    class="rounded-full font-mono glass-surface px-6 py-3 text-sm text-surface-50 transition-colors hover:bg-surface-700/80 link-plain"
+    class="glass-surface text-surface-50 hover:bg-surface-700/80 link-plain rounded-full px-6 py-3 font-mono text-sm transition-colors"
   >
     {@render buttonContent()}
   </a>

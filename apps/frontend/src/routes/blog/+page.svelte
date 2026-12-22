@@ -1,9 +1,10 @@
 <script lang="ts">
-  import type { PageData } from './$types';
-  import SEO from "#lib/seo/components/SEO.svelte";
   import BlogPostList from "#components/blog/BlogPostList.svelte";
   import TitleText from "#components/TitleText.svelte";
   import { pageTitle } from "#lib/helpers/pageTitle.ts";
+  import SEO from "#lib/seo/components/SEO.svelte";
+
+  import type { PageData } from "./$types";
 
   let { data }: { data: PageData } = $props();
 </script>
@@ -18,8 +19,11 @@
 />
 
 <div class="page-container">
-
   <TitleText path="blog" heading="Blog" subtitle={data.description} />
 
-  <BlogPostList posts={data.pagedPosts} currentPage={data.currentPage} totalPages={data.totalPages} />
+  <BlogPostList
+    posts={data.pagedPosts}
+    currentPage={data.currentPage}
+    totalPages={data.totalPages}
+  />
 </div>

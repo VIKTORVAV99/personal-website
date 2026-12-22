@@ -16,5 +16,6 @@
   },
   "sortTailwindcss": {
     "preserveWhitespace": true
-  }
+  },
+  "svelte": true
 }
