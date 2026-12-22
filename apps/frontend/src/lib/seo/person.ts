@@ -25,12 +25,14 @@ import { SITE_OWNER_PERSON_REF } from "#lib/seo/nodes.server.ts";
 export const electricityMaps = createOrganizationSchema({
   "@id": `${SITE_URL}/#electricity-maps`,
   name: "Electricity Maps",
+  alternateName: ["ElectricityMap", "EMap", "EMaps"],
   url: "https://www.electricitymaps.com",
   description: "The world's most comprehensive electricity data platform",
   location: createPlaceSchema("Copenhagen", "DK"),
   sameAs: [
     "https://www.wikidata.org/wiki/Q109023297",
     "https://www.linkedin.com/company/electricitymaps/",
+    "https://electricitymap.org",
   ],
 });
 
