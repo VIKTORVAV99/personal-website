@@ -17,10 +17,10 @@ import {
   AUTHOR_GIVEN_NAME,
   IDENTITY_URLS,
   PORTRAIT_ALT,
-  SITE_AUTHOR,
   SITE_URL,
   SOCIAL_LINKS,
 } from "#lib/config.ts";
+import { SITE_OWNER_PERSON_REF } from "#lib/seo/nodes.server.ts";
 
 export const electricityMaps = createOrganizationSchema({
   name: "Electricity Maps",
@@ -56,13 +56,11 @@ export const PROFILE_DATE_MODIFIED = new Date("2026-12-22").toISOString();
 export const PORTRAIT_ID = `${SITE_URL}/#portrait`;
 
 export const siteOwnerPerson = createPersonSchema({
-  "@id": `${SITE_URL}/#person`,
+  ...SITE_OWNER_PERSON_REF,
   mainEntityOfPage: { "@id": `${SITE_URL}/about` },
-  name: SITE_AUTHOR,
   alternateName: "VIKTORVAV99",
   givenName: AUTHOR_GIVEN_NAME,
   familyName: AUTHOR_FAMILY_NAME,
-  url: SITE_URL,
   image: createImageObjectSchema({
     "@id": PORTRAIT_ID,
     contentUrl: `${SITE_URL}${portrait}`,
