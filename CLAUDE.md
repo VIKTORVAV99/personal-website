@@ -96,7 +96,7 @@ import { describe, it, expect } from "bun:test";
 
 ## Tooling
 
-- **Formatter:** oxfmt (`apps/frontend/.oxfmtrc.json`; formats `.md` posts too)
+- **Formatter:** oxfmt (`apps/frontend/.oxfmtrc.json`; formats `.svelte` files and `.md` posts too)
 - **Linter:** oxlint (no config file, uses defaults, lints `src/` only)
 - **No Prettier or ESLint** — uses Rust-based tooling exclusively
 - **Engine constraint:** `.npmrc` has `engine-strict=true`, requires Bun v1+
