@@ -57,10 +57,14 @@ export default defineConfig({
       resolvePath: (id) => resolve(import.meta.dirname, "src", id),
     }),
     tailwindcss(),
-    imagetools({
-      include: /^[^?]+\.(avif|gif|heif|jpeg|jpg|png|svg|tiff|webp)(\?.*)?$/,
-      exclude: /[?&]enhanced/,
-    }),
+    {
+      ...imagetools({
+        include: /^[^?]+\.(avif|gif|heif|jpeg|jpg|png|svg|tiff|webp)(\?.*)?$/,
+        exclude: /[?&]enhanced/,
+      }),
+      // In dev, its /@imagetools/ handler answers 404 for the images enhancedImages() makes.
+      apply: "build",
+    },
     enhancedImages(),
     mdsvex({
       extensions: [".md"],
