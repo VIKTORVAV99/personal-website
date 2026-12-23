@@ -1,4 +1,4 @@
-import type { CollectionPageSchema } from "structured-data-generators";
+import type { CollectionPageSchema, ItemListSchema } from "structured-data-generators";
 
 import { describe, expect, it } from "bun:test";
 
@@ -32,7 +32,8 @@ describe("loadTagListing", () => {
   it("lists only the current page's posts in the ItemList, each with its own details", () => {
     const posts = postsTagged("vite", PAGE_SIZE + 1);
     const data = loadTagListing("vite", 2, posts);
-    const mainEntity = (data.structuredData[0] as CollectionPageSchema).mainEntity;
+    const mainEntity = (data.structuredData[0] as CollectionPageSchema)
+      .mainEntity as ItemListSchema;
     expect(mainEntity.numberOfItems).toBe(1);
     expect(mainEntity.itemListElement.map((el) => el.item)).toEqual([postRef(posts[PAGE_SIZE])]);
   });

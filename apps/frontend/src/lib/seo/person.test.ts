@@ -4,28 +4,28 @@ import { SITE_URL } from "#lib/config.ts";
 
 import { siteOwnerPerson } from "./person";
 
-const ORGANIZATION_TYPES = [
-  "Organization",
-  "EducationalOrganization",
-  "CollegeOrUniversity",
-  "HighSchool",
-];
+const ORGANIZATION_FIELDS = ["worksFor", "alumniOf", "recognizedBy"];
 
 describe("siteOwnerPerson", () => {
-  it("identifies each organization by one @id on the home page", () => {
-    const ids = new Set<string>();
-    JSON.stringify(siteOwnerPerson, (_key, node) => {
-      if (ORGANIZATION_TYPES.includes(node?.["@type"])) ids.add(`${node.name}: ${node["@id"]}`);
+  it("describes each organization once, then refers to it by @id", () => {
+    const organizations: unknown[] = [];
+    JSON.stringify(siteOwnerPerson, (field, node) => {
+      if (ORGANIZATION_FIELDS.includes(field) && !Array.isArray(node)) organizations.push(node);
       return node;
     });
 
-    expect(ids).toEqual(
-      new Set([
-        `Electricity Maps: ${SITE_URL}/#electricity-maps`,
-        `IKEA: ${SITE_URL}/#ikea`,
-        `Halmstad University: ${SITE_URL}/#halmstad-university`,
-        `Haganässkolan: ${SITE_URL}/#haganasskolan`,
-      ]),
-    );
+    const full = (id: string, name: string) =>
+      expect.objectContaining({ "@type": expect.any(String), "@id": `${SITE_URL}/#${id}`, name });
+    const reference = (id: string) => ({ "@id": `${SITE_URL}/#${id}` });
+
+    expect(organizations).toEqual([
+      full("electricity-maps", "Electricity Maps"),
+      reference("electricity-maps"),
+      full("ikea", "IKEA"),
+      reference("ikea"),
+      full("halmstad-university", "Halmstad University"),
+      reference("halmstad-university"),
+      full("haganasskolan", "Haganässkolan"),
+    ]);
   });
 });

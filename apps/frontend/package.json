@@ -39,7 +39,7 @@
     "@types/bun": "^1.5.0",
     "fontaine": "^1.1.1",
     "mdsvex": "^1.2.0",
-    "structured-data-generators": "^0.3.1",
+    "structured-data-generators": "^0.4.0",
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.1",
     "tailwindcss": "^4.3.3",
