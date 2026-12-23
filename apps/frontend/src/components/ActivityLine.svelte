@@ -14,10 +14,7 @@
 
 <span class="text-surface-300">
   {verbs[activity.type]}
-  {#if activity.private}a private repo{:else}<Link
-      href={activity.url}
-      class="underline-offset-4 hover:underline"
-    >
+  {#if activity.private}a private repo{:else}<Link href={activity.url} class="underline-offset-4">
       {activity.repo}
     </Link>{#if activity.message}: “{activity.message}”{/if}{/if}
   <span class="whitespace-nowrap">({relativeTime(activity.timestamp)})</span>

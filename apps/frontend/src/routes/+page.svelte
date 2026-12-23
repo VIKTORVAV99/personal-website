@@ -14,10 +14,7 @@
   const treePages = SITE_PAGES.filter((page) => page.path !== "" && page.path !== "/blog");
 </script>
 
-{#snippet treeLink(href: string, label: string)}<a
-    {href}
-    class="link-plain underline-offset-4 hover:underline"
-  >
+{#snippet treeLink(href: string, label: string)}<a {href} class="underline-offset-4">
     {label}
   </a>{/snippet}
 

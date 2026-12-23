@@ -60,9 +60,3 @@
 @utility glass-surface {
   @apply bg-surface-800/80 backdrop-blur-sm;
 }
-
-/* Opt a link out of the global `a:hover { underline }` reset (button-style
-   links). Needs !important to beat the reset's specificity — the reset stays. */
-@utility link-plain {
-  text-decoration: none !important;
-}

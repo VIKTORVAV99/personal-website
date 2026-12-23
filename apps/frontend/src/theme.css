@@ -103,12 +103,14 @@ html.dark {
   @apply bg-surface-950 text-white;
 }
 
-a {
-  @apply no-underline;
-}
+@layer base {
+  a {
+    @apply no-underline;
+  }
 
-a:hover {
-  @apply underline;
+  a:hover {
+    @apply underline;
+  }
 }
 
 /* Keyboard focus ring for every focusable element */
