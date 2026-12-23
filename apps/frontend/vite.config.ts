@@ -62,7 +62,7 @@ export default defineConfig({
         include: /^[^?]+\.(avif|gif|heif|jpeg|jpg|png|svg|tiff|webp)(\?.*)?$/,
         exclude: /[?&]enhanced/,
       }),
-      // In dev, its /@imagetools/ handler answers 404 for the images enhancedImages() makes.
+      // In dev, its /@imagetools/ handler would answer 404 for the images from enhancedImages().
       apply: "build",
     },
     enhancedImages(),
