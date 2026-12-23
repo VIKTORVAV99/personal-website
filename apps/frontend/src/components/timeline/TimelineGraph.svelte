@@ -134,8 +134,7 @@
           x={mx}
           y={label.y + 4}
           text-anchor="middle"
-          class="fill-surface-500 font-semibold tracking-[0.05em]"
-          style="font-size: 0.5625rem;"
+          class="fill-surface-500 text-[0.5625rem] font-semibold tracking-wider"
         >
           {label.text}
         </text>

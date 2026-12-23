@@ -66,18 +66,10 @@
 }
 
 /* Base styles */
-:root {
-  @apply font-inter;
-}
-
 html {
   /* scroll-pt keeps focused elements and link targets clear of the sticky header,
      which is 5rem tall on phones and 5.75rem on desktop. */
-  @apply bg-surface-50 scroll-pt-24 text-black;
-}
-
-html.dark {
-  @apply bg-surface-950 text-white;
+  @apply font-inter bg-surface-950 scroll-pt-24 text-white;
 }
 
 @layer base {
