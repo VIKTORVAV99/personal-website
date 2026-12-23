@@ -66,13 +66,13 @@
 }
 
 /* Base styles */
-html {
-  /* scroll-pt keeps focused elements and link targets clear of the sticky header,
-     which is 5rem tall on phones and 5.75rem on desktop. */
-  @apply font-inter bg-surface-950 scroll-pt-24 text-white;
-}
-
 @layer base {
+  html {
+    /* scroll-pt keeps focused elements and link targets clear of the sticky header,
+       which is 5rem tall on phones and 5.75rem on desktop. */
+    @apply font-inter bg-surface-950 scroll-pt-24 text-white;
+  }
+
   a {
     @apply no-underline;
   }
@@ -80,10 +80,7 @@ html {
   a:hover {
     @apply underline;
   }
-}
 
-/* Dividers */
-@layer base {
   hr {
     @apply border-surface-700;
   }

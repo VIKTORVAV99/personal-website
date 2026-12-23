@@ -1,7 +1,6 @@
 <script lang="ts">
   import BlogPostList from "#components/blog/BlogPostList.svelte";
   import Page from "#components/Page.svelte";
-  import { pageTitle } from "#lib/helpers/pageTitle.ts";
   import SEO from "#lib/seo/components/SEO.svelte";
 
   import type { loadBlogListing } from "./listing";
@@ -10,7 +9,7 @@
 </script>
 
 <SEO
-  title={pageTitle(`Blog${data.currentPage > 1 ? ` — Page ${data.currentPage}` : ""}`)}
+  title={data.title}
   description={data.description}
   canonicalURL={data.canonicalURL}
   prevURL={data.prevURL}

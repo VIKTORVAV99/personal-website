@@ -10,6 +10,7 @@ import type { BlogPostMeta } from "#lib/blog.ts";
 import { getAllPosts } from "#lib/blog.server.ts";
 import { paginatePosts } from "#lib/blog.ts";
 import { BLOG_DESCRIPTION, BLOG_URL } from "#lib/config.ts";
+import { pageTitle } from "#lib/helpers/pageTitle.ts";
 import { buildPaginationURLs } from "#lib/helpers/paginationURLs.ts";
 import {
   pageBreadcrumbs,
@@ -59,6 +60,7 @@ export const loadBlogListing = (page: number, posts: BlogPostMeta[] = getAllPost
 
   return {
     ...paginated,
+    title: pageTitle(`Blog${page > 1 ? ` — Page ${page}` : ""}`),
     description: BLOG_DESCRIPTION,
     structuredData,
     canonicalURL,
