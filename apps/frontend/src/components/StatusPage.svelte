@@ -28,14 +28,14 @@
     <h1>
       {title}
     </h1>
-    <p class="text-surface-300">
+    <p class="text-muted">
       {description}
     </p>
   </div>
 
   <a
     {href}
-    class="glass-surface text-surface-50 hover:bg-surface-700/80 link-plain rounded-full px-6 py-3 font-mono text-sm transition-colors"
+    class="glass-surface text-surface-50 hover:bg-surface-700/80 rounded-full px-6 py-3 font-mono text-sm no-underline transition-colors"
   >
     {@render buttonContent()}
   </a>

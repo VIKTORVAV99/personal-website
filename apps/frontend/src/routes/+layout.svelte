@@ -105,7 +105,7 @@
 
 {#if showProgress}
   <div
-    class="nav-progress"
+    class="bg-accent fixed inset-x-0 top-0 z-50 h-0.5 origin-left"
     aria-hidden="true"
     in:creep
     out:fade={motion({ duration: 300, easing: cubicOut })}
@@ -152,14 +152,3 @@
 </main>
 <!-- #endregion -->
 <Footer />
-
-<style>
-  .nav-progress {
-    position: fixed;
-    inset: 0 0 auto 0;
-    height: 2px;
-    background: var(--color-accent);
-    transform-origin: left;
-    z-index: 50;
-  }
-</style>

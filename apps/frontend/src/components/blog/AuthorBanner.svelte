@@ -4,7 +4,7 @@
   import { PORTRAIT_ALT, SITE_AUTHOR } from "#lib/config.ts";
 </script>
 
-<hr class="border-surface-700" />
+<hr />
 <div class="flex items-center gap-3">
   <enhanced:img
     src={portrait}
@@ -16,4 +16,4 @@
     {SITE_AUTHOR}
   </a>
 </div>
-<hr class="border-surface-700" />
+<hr />

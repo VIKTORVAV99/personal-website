@@ -44,6 +44,11 @@ describe("loadBlogListing", () => {
     }
   });
 
+  it("titles page 1 without a page number and later pages with one", () => {
+    expect(loadBlogListing(1, posts).title).toBe("Blog | Viktor Andersson");
+    expect(loadBlogListing(2, posts).title).toBe("Blog — Page 2 | Viktor Andersson");
+  });
+
   it("lists the current page's posts in the Blog node", () => {
     const slug = `post-${PAGE_SIZE}`;
 

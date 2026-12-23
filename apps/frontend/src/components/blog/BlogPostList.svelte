@@ -37,28 +37,24 @@
         </a>
       </h2>
       <PostDate date={post.date} readingTime={post.readingTime} />
-      <p class="text-surface-300 max-w-3xl text-base leading-relaxed">
+      <p class="text-muted max-w-3xl text-base leading-relaxed">
         {post.description}
       </p>
       <PostTags tags={post.tags} />
     </article>
     {#if !last}
-      <hr class="border-surface-700 mt-4" />
+      <hr class="mt-4" />
     {/if}
   </li>
 {/snippet}
 
 {#snippet chevron(href: string | undefined, label: string, Icon: LucideIcon)}
   {#if href}
-    <a
-      {href}
-      class={[box, "text-surface-300 hover:text-accent transition-colors"]}
-      aria-label={label}
-    >
+    <a {href} class={[box, "text-muted hover:text-accent transition-colors"]} aria-label={label}>
       <Icon size={16} />
     </a>
   {:else}
-    <span class={[box, "text-surface-300 cursor-not-allowed opacity-30"]} aria-disabled="true">
+    <span class={[box, "text-muted cursor-not-allowed opacity-30"]} aria-disabled="true">
       <Icon size={16} />
     </span>
   {/if}
@@ -66,7 +62,7 @@
 
 <section class="flex w-full flex-col">
   {#if posts.length === 0}
-    <p class="text-surface-300 font-mono">No posts found.</p>
+    <p class="text-muted font-mono">No posts found.</p>
   {:else}
     <ul class="flex flex-col gap-8">
       {#each posts as post, index}
@@ -89,7 +85,7 @@
             {:else}
               <a
                 href={pageHref(page)}
-                class={[box, "text-surface-300 hover:text-accent transition-colors"]}
+                class={[box, "text-muted hover:text-accent transition-colors"]}
               >
                 {page}
               </a>

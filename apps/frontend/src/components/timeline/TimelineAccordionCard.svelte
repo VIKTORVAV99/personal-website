@@ -29,7 +29,7 @@
 {#snippet timelineCard()}
   <p class="text-sm">{entry.title}</p>
   {#if entry.location}
-    <div class={["text-surface-300 flex flex-wrap text-sm", { "sm:justify-end": isRight }]}>
+    <div class={["text-muted flex flex-wrap text-sm", { "sm:justify-end": isRight }]}>
       <p>{entry.location}</p>
       {#if entry.employmentType}
         <span class="mx-1">|</span>
@@ -41,7 +41,7 @@
     </div>
   {/if}
   {#if entry.description}
-    <p class="text-surface-300 mt-2 text-sm leading-normal">
+    <p class="text-muted mt-2 text-sm leading-normal">
       {entry.description}
     </p>
   {/if}

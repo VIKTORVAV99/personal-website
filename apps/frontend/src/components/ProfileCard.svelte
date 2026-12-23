@@ -16,8 +16,8 @@
   />
   <div class="flex flex-col gap-0.5">
     <svelte:element this={as} class="text-2xl">{SITE_AUTHOR}</svelte:element>
-    <p class="text-surface-300 text-base">Software Engineer</p>
-    <p class="text-surface-300 text-sm">Malmö, Sweden</p>
+    <p class="text-muted text-base">Software Engineer</p>
+    <p class="text-muted text-sm">Malmö, Sweden</p>
     <div class="mt-1 flex flex-wrap gap-4 text-sm">
       {#each SOCIAL_LINKS as social}
         <Link href={social.href} rel={social.rel} mono>{social.label}</Link>

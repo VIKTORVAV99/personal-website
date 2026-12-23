@@ -25,7 +25,7 @@
   <a
     {href}
     class={[
-      "group text-surface-300 hover:text-accent relative flex items-center transition-colors md:max-w-1/2",
+      "text-muted hover:text-accent relative flex items-center transition-colors md:max-w-1/2",
       !isPrev && "text-right md:ml-auto",
     ]}
   >
@@ -36,7 +36,7 @@
     {/if}
     <div class={["flex flex-col", !isPrev && "items-end"]}>
       <span class="font-mono text-xs tracking-wide uppercase">{isPrev ? "Newer" : "Older"}</span>
-      <span class="text-surface-300 group-hover:text-accent text-sm transition-colors">
+      <span class="text-sm">
         {title}
       </span>
     </div>

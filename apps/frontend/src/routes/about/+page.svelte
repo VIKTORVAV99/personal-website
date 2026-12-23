@@ -1,7 +1,7 @@
 <script lang="ts">
   import Link from "#components/Link.svelte";
+  import Page from "#components/Page.svelte";
   import ProfileCard from "#components/ProfileCard.svelte";
-  import TitleText from "#components/TitleText.svelte";
   import { SITE_AUTHOR, SITE_URL } from "#lib/config.ts";
   import { pageTitle } from "#lib/helpers/pageTitle.ts";
   import SEO from "#lib/seo/components/SEO.svelte";
@@ -18,15 +18,13 @@
   structuredData={data.structuredData}
 />
 
-<div class="page-container">
-  <TitleText path="about" heading="About" subtitle="Get to know me" />
-
+<Page path="about" heading="About" subtitle="Get to know me">
   <ProfileCard />
 
   <section class="flex w-full flex-col gap-8">
     <section class="flex flex-col gap-4">
       <h2>Personal</h2>
-      <p class="text-surface-300 text-base">
+      <p class="text-muted text-base">
         I'm a Software Engineer by day and hobby coder and home automator by night. I enjoy building
         things that are useful both on a personal level but also for others, either professionally
         or as contributions to open source. When I'm not coding you can find me watching Sci-Fi and
@@ -35,7 +33,7 @@
     </section>
     <section class="flex flex-col gap-4">
       <h2>Professional</h2>
-      <p class="text-surface-300 text-base">
+      <p class="text-muted text-base">
         I work as a full-stack Software Engineer at <Link href="https://www.electricitymaps.com">
           Electricity Maps
         </Link> and work on everything from our data ingestion, <Link
@@ -51,4 +49,4 @@
       </p>
     </section>
   </section>
-</div>
+</Page>

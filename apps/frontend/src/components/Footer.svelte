@@ -11,12 +11,12 @@
 </script>
 
 {#snippet prompt(command: string)}
-  <span class="text-surface-300" aria-hidden="true"><Highlight>~</Highlight> $ {command}</span>
+  <span class="text-muted" aria-hidden="true"><Highlight>~</Highlight> $ {command}</span>
 {/snippet}
 
 <footer class="page-gutters mt-8 mb-2 w-full">
   <div class="page-width flex flex-col gap-4 font-mono text-sm">
-    <hr class="border-surface-700" />
+    <hr />
 
     <div class="flex flex-col gap-1">
       {@render prompt("ls elsewhere/")}
@@ -37,7 +37,7 @@
           &copy; {currentDate().year}
           {SITE_AUTHOR}
         </span>
-        <span class="text-surface-300 whitespace-nowrap">
+        <span class="text-muted whitespace-nowrap">
           <span class="sr-only">Build</span>
           <span aria-hidden="true">#</span>
           {build}

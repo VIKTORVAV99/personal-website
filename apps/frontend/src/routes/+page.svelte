@@ -1,7 +1,7 @@
 <script lang="ts">
   import Highlight from "#components/Highlight.svelte";
+  import Page from "#components/Page.svelte";
   import ProfileCard from "#components/ProfileCard.svelte";
-  import TitleText from "#components/TitleText.svelte";
   import { SITE_AUTHOR, SITE_DESCRIPTION } from "#lib/config.ts";
   import { SITE_PAGES } from "#lib/pages.ts";
   import SEO from "#lib/seo/components/SEO.svelte";
@@ -14,39 +14,31 @@
   const treePages = SITE_PAGES.filter((page) => page.path !== "" && page.path !== "/blog");
 </script>
 
-{#snippet treeLink(href: string, label: string)}<a
-    {href}
-    class="link-plain underline-offset-4 hover:underline"
-  >
-    {label}
-  </a>{/snippet}
-
 <SEO
   title={`${SITE_AUTHOR} - Software Engineer`}
   description={SITE_DESCRIPTION}
   structuredData={data.structuredData}
 />
-<div class="page-container">
-  <TitleText path="" subtitle="Welcome" />
+<Page path="" subtitle="Welcome">
   <ProfileCard as="h1" />
-  <nav aria-label="Site map" class="w-full font-mono text-lg leading-tight">
+  <nav aria-label="Site map" class="w-full font-mono text-lg leading-tight underline-offset-4">
     <span><Highlight>~</Highlight>/</span>
     <ul class="tree">
       {#each treePages as page}
-        <li>{@render treeLink(page.path, page.path.slice(1))}</li>
+        <li><a href={page.path}>{page.path.slice(1)}</a></li>
       {/each}
       <li>
-        {@render treeLink("/blog", "blog/")}
+        <a href="/blog">blog/</a>
         <ul class="tree">
           {#each blogPosts as post}
-            <li>{@render treeLink(post.path, post.title)}</li>
+            <li><a href={post.path}>{post.title}</a></li>
           {/each}
-          <li>{@render treeLink("/blog", "...")}</li>
+          <li><a href="/blog">...</a></li>
         </ul>
       </li>
     </ul>
   </nav>
-</div>
+</Page>
 
 <style>
   /* The connectors are drawn with borders instead of box-drawing glyphs so the
