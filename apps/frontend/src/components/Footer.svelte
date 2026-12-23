@@ -4,7 +4,7 @@
   import Highlight from "#components/Highlight.svelte";
   import Link from "#components/Link.svelte";
   import { LICENSE_URL, SITE_AUTHOR, SOCIAL_LINKS } from "#lib/config.ts";
-  import { CURRENT_YEAR } from "#lib/helpers/currentDate.ts";
+  import { currentDate } from "#lib/helpers/currentDate.ts";
 
   // First 8 chars of version.name — see appVersion() in vite.config.ts.
   const build = version.slice(0, 8);
@@ -34,7 +34,7 @@
       <p class="text-surface-100 flex flex-wrap items-center gap-x-2">
         <span>
           <Link href={LICENSE_URL} rel="license" aria-label="MIT license">MIT</Link>
-          &copy; {CURRENT_YEAR}
+          &copy; {currentDate().year}
           {SITE_AUTHOR}
         </span>
         <span class="text-surface-300 whitespace-nowrap">

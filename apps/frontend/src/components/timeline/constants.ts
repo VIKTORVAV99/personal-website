@@ -1,5 +1,9 @@
 import { timelineEntries } from "#data/metadata.ts";
-import { CURRENT_YEAR, CURRENT_MONTH } from "#lib/helpers/currentDate.ts";
+import { currentDate } from "#lib/helpers/currentDate.ts";
+
+// Read once per page load. Safe at module level because /history is prerendered,
+// never rendered by the Worker.
+export const { year: CURRENT_YEAR, month: CURRENT_MONTH } = currentDate();
 
 // Layout constants
 const lifeEntry = timelineEntries.find((e) => e.type === "life");

@@ -5,10 +5,13 @@
 
   import type { TimelineEntry } from "#interfaces/timelineEntry.ts";
 
-  import { CURRENT_YEAR } from "#lib/helpers/currentDate.ts";
-
   import { buildGraphData } from "./timeline/buildGraphData";
-  import { ORIGIN_YEAR, PX_PER_MONTH, GRAPH_TOP_PADDING_PX } from "./timeline/constants";
+  import {
+    CURRENT_YEAR,
+    ORIGIN_YEAR,
+    PX_PER_MONTH,
+    GRAPH_TOP_PADDING_PX,
+  } from "./timeline/constants";
   import TimelineAccordionCard from "./timeline/TimelineAccordionCard.svelte";
   import TimelineGraph from "./timeline/TimelineGraph.svelte";
   import { hasCard, type TimelineMode } from "./timeline/types";
