@@ -1,8 +1,8 @@
 import type { TimelineEntry } from "#interfaces/timelineEntry.ts";
 
-import { CURRENT_YEAR, CURRENT_MONTH } from "#lib/helpers/currentDate.ts";
-
 import {
+  CURRENT_YEAR,
+  CURRENT_MONTH,
   ORIGIN_YEAR,
   ORIGIN_MONTH,
   TOTAL_MONTHS,

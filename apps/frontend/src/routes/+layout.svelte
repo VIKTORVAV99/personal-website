@@ -33,6 +33,11 @@
     open = false;
   });
 
+  // For clicks and focus that land outside the menu and its button.
+  const closeMenuFromOutside = (event: Event) => {
+    if (open && mobileMenu && !mobileMenu.contains(event.target as Node)) open = false;
+  };
+
   // Global navigation progress bar. The delay tells a real wait (an SSR route
   // load) from an instant navigation, so prerendered pages don't flash it.
   let showProgress = $state(false);
@@ -63,9 +68,8 @@
   onkeydown={(event) => {
     if (open && event.key === "Escape") open = false;
   }}
-  onclick={(event) => {
-    if (open && mobileMenu && !mobileMenu.contains(event.target as Node)) open = false;
-  }}
+  onclick={closeMenuFromOutside}
+  onfocusin={closeMenuFromOutside}
 />
 
 {#snippet navbarLinks()}

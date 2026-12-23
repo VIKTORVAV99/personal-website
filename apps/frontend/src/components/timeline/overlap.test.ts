@@ -1,6 +1,6 @@
 import { describe, it, expect } from "bun:test";
 
-import { PX_PER_MONTH } from "./constants";
+import { CLOSED_CARD_HEIGHT_PX, PX_PER_MONTH } from "./constants";
 import { resolveDesktopOverlap } from "./overlap";
 import { makeNode, workEntry } from "./testFixtures";
 
@@ -44,5 +44,14 @@ describe("resolveDesktopOverlap", () => {
     resolveDesktopOverlap(nodes, PX_PER_MONTH, 100, measuredHeights);
 
     expect(nodes[0].gridRowEnd - nodes[0].gridRow).toBe(9);
+  });
+
+  it("leaves room for a closed card until it is measured", () => {
+    const nodes = [makeNode({ gridRow: 10 }), makeNode({ gridRow: 11 })];
+
+    resolveDesktopOverlap(nodes, PX_PER_MONTH, 100);
+
+    const room = (nodes[1].gridRow - nodes[0].gridRow) * PX_PER_MONTH;
+    expect(room).toBeGreaterThanOrEqual(CLOSED_CARD_HEIGHT_PX);
   });
 });

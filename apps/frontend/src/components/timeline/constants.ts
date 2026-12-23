@@ -1,5 +1,9 @@
 import { timelineEntries } from "#data/metadata.ts";
-import { CURRENT_YEAR, CURRENT_MONTH } from "#lib/helpers/currentDate.ts";
+import { currentDate } from "#lib/helpers/currentDate.ts";
+
+// Read once per page load. Safe at module level because /history is prerendered,
+// never rendered by the Worker.
+export const { year: CURRENT_YEAR, month: CURRENT_MONTH } = currentDate();
 
 // Layout constants
 const lifeEntry = timelineEntries.find((e) => e.type === "life");
@@ -10,6 +14,7 @@ export const PX_PER_MONTH = PX_PER_YEAR / 12;
 export const TOTAL_MONTHS = (CURRENT_YEAR - ORIGIN_YEAR) * 12 + CURRENT_MONTH;
 export const MIN_SPAN = 3;
 export const GRAPH_TOP_PADDING_PX = 12;
+export const CLOSED_CARD_HEIGHT_PX = 44;
 export const FORK_CURVE_MONTHS = 3;
 
 // Graph constants

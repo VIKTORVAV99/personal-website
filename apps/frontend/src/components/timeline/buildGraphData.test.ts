@@ -21,6 +21,16 @@ describe("buildGraphData snapshot", () => {
   });
 });
 
+describe("buildGraphData — layouts", () => {
+  // Timeline.svelte takes a card's desktop and compact rows from the same index.
+  it("lists the same entries in the same order in both modes", () => {
+    const [desktop, compact] = (["desktop", "compact"] as const).map((mode) =>
+      buildGraphData(timelineEntries, PX_PER_MONTH, undefined, mode).nodes.map((n) => n.entry),
+    );
+    expect(compact).toEqual(desktop);
+  });
+});
+
 describe("buildGraphData — life entries", () => {
   it("excludes life entries from branches", () => {
     const result = buildGraphData([lifeEntry(), workEntry()], PX_PER_MONTH);

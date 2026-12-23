@@ -1,6 +1,7 @@
 import type { TimelineEntry } from "#interfaces/timelineEntry.ts";
 
-import type { CommitNode } from "./types";
+import { CLOSED_CARD_HEIGHT_PX } from "./constants";
+import { hasCard, type CommitNode } from "./types";
 
 export const resolveDesktopOverlap = (
   nodes: CommitNode[],
@@ -11,11 +12,11 @@ export const resolveDesktopOverlap = (
   for (const side of ["left", "right"] as const) {
     const sideNodes = nodes.filter((n) => n.side === side).sort((a, b) => a.gridRow - b.gridRow);
     for (const node of sideNodes) {
-      const measuredHeight = measuredHeightsByEntry?.get(node.entry);
-      if (measuredHeight != null) {
-        const minSpan = Math.max(2, Math.ceil(measuredHeight / pxPerMonth) + 1);
-        node.gridRowEnd = node.gridRow + minSpan;
-      }
+      if (!hasCard(node.entry)) continue;
+      // Cards are closed until JavaScript runs and measures them.
+      const height = measuredHeightsByEntry?.get(node.entry) ?? CLOSED_CARD_HEIGHT_PX;
+      const minSpan = Math.max(2, Math.ceil(height / pxPerMonth) + 1);
+      node.gridRowEnd = node.gridRow + minSpan;
     }
     let nextRow = -Infinity;
     for (const node of sideNodes) {
