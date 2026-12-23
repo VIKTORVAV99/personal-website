@@ -40,16 +40,6 @@
   width: 100%;
 }
 
-@utility page-container {
-  @apply page-width;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  justify-content: flex-start;
-  padding-top: 2rem;
-  align-items: center;
-}
-
 /* Horizontal page gutters for <main> and the footer. Zero at lg. */
 @utility page-gutters {
   @apply px-4 md:px-8 lg:px-0;

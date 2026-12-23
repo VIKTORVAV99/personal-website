@@ -3,7 +3,7 @@
   import BrailleSpinner from "#components/BrailleSpinner.svelte";
   import ContributionsSummary from "#components/ContributionsSummary.svelte";
   import Highlight from "#components/Highlight.svelte";
-  import TitleText from "#components/TitleText.svelte";
+  import Page from "#components/Page.svelte";
   import { LOG_LIMIT } from "#lib/api.ts";
   import { SITE_URL } from "#lib/config.ts";
   import { pageTitle } from "#lib/helpers/pageTitle.ts";
@@ -21,8 +21,7 @@
   structuredData={data.structuredData}
 />
 
-<div class="page-container">
-  <TitleText path="activity" heading="Activity" subtitle={data.description} />
+<Page path="activity" heading="Activity" subtitle={data.description}>
   <section
     class="flex w-full flex-col gap-4 font-mono text-base leading-tight"
     aria-label="Latest GitHub activity"
@@ -58,7 +57,7 @@
       </div>
     {/await}
   </section>
-</div>
+</Page>
 
 <style>
   /* Hidden for its first 200ms, so a warm backend doesn't flash the spinners. */

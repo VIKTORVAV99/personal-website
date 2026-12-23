@@ -1,6 +1,6 @@
 <script lang="ts">
+  import Page from "#components/Page.svelte";
   import Timeline from "#components/Timeline.svelte";
-  import TitleText from "#components/TitleText.svelte";
   import { timelineEntries } from "#data/metadata.ts";
   import { SITE_URL } from "#lib/config.ts";
   import { pageTitle } from "#lib/helpers/pageTitle.ts";
@@ -19,9 +19,8 @@
   structuredData={data.structuredData}
 />
 
-<div class="page-container">
-  <TitleText path="history" heading="History" subtitle={data.description} />
+<Page path="history" heading="History" subtitle={data.description}>
   <section class="flex w-full flex-col items-center gap-4">
     <Timeline entries={timelineEntries} />
   </section>
-</div>
+</Page>

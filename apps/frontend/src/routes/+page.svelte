@@ -1,7 +1,7 @@
 <script lang="ts">
   import Highlight from "#components/Highlight.svelte";
+  import Page from "#components/Page.svelte";
   import ProfileCard from "#components/ProfileCard.svelte";
-  import TitleText from "#components/TitleText.svelte";
   import { SITE_AUTHOR, SITE_DESCRIPTION } from "#lib/config.ts";
   import { SITE_PAGES } from "#lib/pages.ts";
   import SEO from "#lib/seo/components/SEO.svelte";
@@ -23,8 +23,7 @@
   description={SITE_DESCRIPTION}
   structuredData={data.structuredData}
 />
-<div class="page-container">
-  <TitleText path="" subtitle="Welcome" />
+<Page path="" subtitle="Welcome">
   <ProfileCard as="h1" />
   <nav aria-label="Site map" class="w-full font-mono text-lg leading-tight">
     <span><Highlight>~</Highlight>/</span>
@@ -43,7 +42,7 @@
       </li>
     </ul>
   </nav>
-</div>
+</Page>
 
 <style>
   /* The connectors are drawn with borders instead of box-drawing glyphs so the

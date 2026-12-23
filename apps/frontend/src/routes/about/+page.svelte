@@ -1,7 +1,7 @@
 <script lang="ts">
   import Link from "#components/Link.svelte";
+  import Page from "#components/Page.svelte";
   import ProfileCard from "#components/ProfileCard.svelte";
-  import TitleText from "#components/TitleText.svelte";
   import { SITE_AUTHOR, SITE_URL } from "#lib/config.ts";
   import { pageTitle } from "#lib/helpers/pageTitle.ts";
   import SEO from "#lib/seo/components/SEO.svelte";
@@ -18,9 +18,7 @@
   structuredData={data.structuredData}
 />
 
-<div class="page-container">
-  <TitleText path="about" heading="About" subtitle="Get to know me" />
-
+<Page path="about" heading="About" subtitle="Get to know me">
   <ProfileCard />
 
   <section class="flex w-full flex-col gap-8">
@@ -51,4 +49,4 @@
       </p>
     </section>
   </section>
-</div>
+</Page>
