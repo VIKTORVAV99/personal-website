@@ -10,7 +10,8 @@ describe("siteOwnerPerson", () => {
   it("describes each organization once, then refers to it by @id", () => {
     const organizations: unknown[] = [];
     JSON.stringify(siteOwnerPerson, (field, node) => {
-      if (ORGANIZATION_FIELDS.includes(field) && !Array.isArray(node)) organizations.push(node);
+      if (ORGANIZATION_FIELDS.includes(field))
+        organizations.push(...[node].flat().filter((item) => item["@type"] !== "EmployeeRole"));
       return node;
     });
 
@@ -24,8 +25,9 @@ describe("siteOwnerPerson", () => {
       full("ikea", "IKEA"),
       reference("ikea"),
       full("halmstad-university", "Halmstad University"),
-      reference("halmstad-university"),
       full("haganasskolan", "Haganässkolan"),
+      reference("halmstad-university"),
+      reference("haganasskolan"),
     ]);
   });
 });

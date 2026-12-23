@@ -26,6 +26,7 @@ import { SITE_OWNER_PERSON_REF } from "#lib/seo/nodes.server.ts";
 const ELECTRICITY_MAPS_ID = `${SITE_URL}/#electricity-maps`;
 const IKEA_ID = `${SITE_URL}/#ikea`;
 const HALMSTAD_UNIVERSITY_ID = `${SITE_URL}/#halmstad-university`;
+const HAGANASSKOLAN_ID = `${SITE_URL}/#haganasskolan`;
 
 export const electricityMaps = createOrganizationSchema({
   "@id": ELECTRICITY_MAPS_ID,
@@ -59,8 +60,15 @@ const hh = createCollegeOrUniversitySchema({
   ],
 });
 
+const haganasskolan = createHighSchoolSchema({
+  "@id": HAGANASSKOLAN_ID,
+  name: "Haganässkolan",
+  location: createPlaceSchema("Älmhult", "SE"),
+  sameAs: ["https://www.wikidata.org/wiki/Q89791742"],
+});
+
 export const PROFILE_DATE_CREATED = new Date("2026-03-20").toISOString();
-export const PROFILE_DATE_MODIFIED = new Date("2026-12-22").toISOString();
+export const PROFILE_DATE_MODIFIED = new Date("2026-12-23").toISOString();
 
 export const PORTRAIT_ID = `${SITE_URL}/#portrait`;
 
@@ -123,7 +131,7 @@ export const siteOwnerPerson = createPersonSchema({
       worksFor: createNodeRef(IKEA_ID),
     }),
   ],
-  alumniOf: hh,
+  alumniOf: [hh, haganasskolan],
   hasCredential: [
     createEducationalCredentialSchema({
       name: "Bachelor of Science in Digital Design and Innovation",
@@ -137,12 +145,7 @@ export const siteOwnerPerson = createPersonSchema({
       credentialCategory: createDefinedTermSchema({ name: "High School Diploma" }),
       educationalLevel: "Upper secondary",
       datePublished: "2020-06",
-      recognizedBy: createHighSchoolSchema({
-        "@id": `${SITE_URL}/#haganasskolan`,
-        name: "Haganässkolan",
-        location: createPlaceSchema("Älmhult", "SE"),
-        sameAs: ["https://www.wikidata.org/wiki/Q89791742"],
-      }),
+      recognizedBy: createNodeRef(HAGANASSKOLAN_ID),
     }),
   ],
   sameAs: [...SOCIAL_LINKS.map((social) => social.href), ...IDENTITY_URLS],
