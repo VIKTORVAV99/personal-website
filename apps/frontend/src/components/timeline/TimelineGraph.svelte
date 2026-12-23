@@ -64,7 +64,10 @@
 </script>
 
 <div
-  class={[graphData.mode === "compact" ? "col-start-1" : "col-start-2", "relative"]}
+  class={[
+    graphData.mode === "compact" ? "col-start-1 sm:hidden" : "col-start-2 max-sm:hidden",
+    "relative",
+  ]}
   style="grid-row: 1 / {graphData.totalGridRows + 1}; width: {graphData.graphWidth}px;"
 >
   <!-- Decorative: the accordion cards carry all of the graph's information -->

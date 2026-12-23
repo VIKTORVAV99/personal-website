@@ -14,6 +14,7 @@ export const PX_PER_MONTH = PX_PER_YEAR / 12;
 export const TOTAL_MONTHS = (CURRENT_YEAR - ORIGIN_YEAR) * 12 + CURRENT_MONTH;
 export const MIN_SPAN = 3;
 export const GRAPH_TOP_PADDING_PX = 12;
+export const CLOSED_CARD_HEIGHT_PX = 44;
 export const FORK_CURVE_MONTHS = 3;
 
 // Graph constants
