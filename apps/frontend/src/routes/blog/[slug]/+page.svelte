@@ -12,6 +12,8 @@
   import type { PageData } from "./$types";
   import "@twinkleplop/theme-github/dark";
 
+  // Declares Tailwind's layer order before blog.css adds to a layer.
+  import "../../../app.css";
   import "./blog.css";
 
   let { data }: { data: PageData } = $props();
