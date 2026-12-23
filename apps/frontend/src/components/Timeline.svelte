@@ -6,13 +6,7 @@
   import type { TimelineEntry } from "#interfaces/timelineEntry.ts";
 
   import { buildGraphData } from "./timeline/buildGraphData";
-  import {
-    CLOSED_CARD_HEIGHT_PX,
-    CURRENT_YEAR,
-    ORIGIN_YEAR,
-    PX_PER_MONTH,
-    GRAPH_TOP_PADDING_PX,
-  } from "./timeline/constants";
+  import { CURRENT_YEAR, ORIGIN_YEAR, PX_PER_MONTH } from "./timeline/constants";
   import TimelineAccordionCard from "./timeline/TimelineAccordionCard.svelte";
   import TimelineGraph from "./timeline/TimelineGraph.svelte";
   import { hasCard } from "./timeline/types";
@@ -53,18 +47,13 @@
     return markers;
   });
 
-  // Cards are closed until JavaScript runs, so that height stands in until they are measured.
-  const cardHeights = $derived(
-    new Map(
-      entries
-        .filter(hasCard)
-        .map((entry) => [entry, measuredHeightsByEntry.get(entry) ?? CLOSED_CARD_HEIGHT_PX]),
-    ),
-  );
-
   // The server can't know the screen size, so it renders both layouts and `max-sm:` picks one.
-  const desktop = $derived(buildGraphData(entries, PX_PER_MONTH, cardHeights, "desktop"));
-  const compact = $derived(buildGraphData(entries, PX_PER_MONTH, cardHeights, "compact"));
+  const desktop = $derived(
+    buildGraphData(entries, PX_PER_MONTH, measuredHeightsByEntry, "desktop"),
+  );
+  const compact = $derived(
+    buildGraphData(entries, PX_PER_MONTH, measuredHeightsByEntry, "compact"),
+  );
 </script>
 
 <div class="mx-auto w-full max-w-5xl">
@@ -74,12 +63,7 @@
   >
     <!-- Graphs -->
     {#each [desktop, compact] as graphData}
-      <TimelineGraph
-        {graphData}
-        {yearMarkers}
-        pxPerMonth={PX_PER_MONTH}
-        totalHeight={graphData.totalGridRows * PX_PER_MONTH + GRAPH_TOP_PADDING_PX}
-      />
+      <TimelineGraph {graphData} {yearMarkers} pxPerMonth={PX_PER_MONTH} />
     {/each}
 
     <!-- Cards -->
@@ -89,9 +73,8 @@
         {const compactNode = $derived(compact.nodes[i])}
         <div
           class={[
-            isLeft ? "col-start-1" : "col-start-3",
             "row-(--row) flex self-start max-sm:col-start-2 max-sm:row-(--compact-row)",
-            isLeft ? "justify-end" : "justify-start",
+            isLeft ? "col-start-1 justify-end" : "col-start-3 justify-start",
           ]}
           style:--row="{node.gridRow} / {node.gridRowEnd}"
           style:--compact-row="{compactNode.gridRow} / {compactNode.gridRowEnd}"

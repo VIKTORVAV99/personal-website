@@ -29,12 +29,7 @@
 {#snippet timelineCard()}
   <p class="text-sm">{entry.title}</p>
   {#if entry.location}
-    <div
-      class={[
-        "text-surface-300 flex flex-wrap text-sm",
-        { "justify-end max-sm:justify-start": isRight },
-      ]}
-    >
+    <div class={["text-surface-300 flex flex-wrap text-sm", { "sm:justify-end": isRight }]}>
       <p>{entry.location}</p>
       {#if entry.employmentType}
         <span class="mx-1">|</span>
@@ -60,21 +55,22 @@
 <details
   bind:open={isOpen}
   class={[
-    "group bg-surface-800 w-full overflow-hidden rounded-lg",
-    isRight ? "border-r-4 max-sm:border-r-0 max-sm:border-l-4" : "border-l-4",
+    "group bg-surface-800 w-full overflow-hidden rounded-lg border-l-4",
+    { "sm:border-r-4 sm:border-l-0": isRight },
   ]}
   style:border-color={color}
 >
   <summary
-    class="flex w-full cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-3 py-2 focus-visible:-outline-offset-4 {isRight
-      ? 'flex-row-reverse text-right max-sm:flex-row max-sm:text-left'
-      : 'text-left'}"
+    class={[
+      "flex w-full cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-3 py-2 text-left focus-visible:-outline-offset-4",
+      { "sm:flex-row-reverse sm:text-right": isRight },
+    ]}
   >
     <span class="truncate text-lg font-medium">{entry.organization}</span>
     <ChevronsDownUp size={16} class="text-surface-400 hidden shrink-0 group-open:block" />
     <ChevronsUpDown size={16} class="text-surface-400 block shrink-0 group-open:hidden" />
   </summary>
-  <div class={["px-3 pb-2", { "text-right max-sm:text-left": isRight }]}>
+  <div class={["px-3 pb-2", { "sm:text-right": isRight }]}>
     {@render timelineCard()}
   </div>
 </details>

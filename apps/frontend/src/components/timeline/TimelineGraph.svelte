@@ -6,7 +6,7 @@
   import { motion } from "#lib/motion.ts";
 
   import { buildBranchPaths } from "./branchPaths";
-  import { LINE_WIDTH, NODE_RADIUS } from "./constants";
+  import { GRAPH_TOP_PADDING_PX, LINE_WIDTH, NODE_RADIUS } from "./constants";
   import { buildTrunkLabels } from "./trunkLabels";
   import { type BranchPath, type GraphData, nodeY } from "./types";
 
@@ -14,12 +14,10 @@
     graphData,
     yearMarkers,
     pxPerMonth,
-    totalHeight,
   }: {
     graphData: GraphData;
     yearMarkers: number[];
     pxPerMonth: number;
-    totalHeight: number;
   } = $props();
 
   // Draw in on arrival via afterNavigate (replays on each navigation). Elements
@@ -29,6 +27,7 @@
     entered = true;
   });
 
+  const totalHeight = $derived(graphData.totalGridRows * pxPerMonth + GRAPH_TOP_PADDING_PX);
   const maxGridRow = $derived(Math.max(...graphData.nodes.map((n) => n.gridRow)));
 
   // Stagger bottom-up: rows nearer the bottom (maxGridRow) start sooner.
