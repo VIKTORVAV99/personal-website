@@ -1,4 +1,4 @@
-import type { CollectionPageSchema } from "structured-data-generators";
+import type { CollectionPageSchema, ItemListSchema } from "structured-data-generators";
 
 import { describe, expect, it } from "bun:test";
 
@@ -12,7 +12,7 @@ import { loadBlogListing } from "./listing";
 const posts = postsTagged("post", PAGE_SIZE + 1);
 
 const itemListOf = (data: ReturnType<typeof loadBlogListing>) =>
-  (data.structuredData[0] as CollectionPageSchema).mainEntity;
+  (data.structuredData[0] as CollectionPageSchema).mainEntity as ItemListSchema;
 
 describe("loadBlogListing", () => {
   it("lists only the current page's posts in the ItemList", () => {
