@@ -63,7 +63,7 @@ Blog posts are globbed by root-relative path (`import.meta.glob("/src/blog_posts
 - `src/theme.css` — Tailwind v4 @theme color tokens, base element styles (headings, links) — no tailwind.config.js
 - `src/app.css` — @font-face declarations and custom utilities (.page-container)
 
-**Styling:** Tailwind CSS v4 using @theme syntax in theme.css. Dark mode via `.dark` class (hardcoded on `<html>` in app.html — the site is dark-only). Keyboard focus is one shared `:focus-visible` accent ring in theme.css's base layer, so don't put `outline-none` on controls; a control that fills an `overflow-hidden` parent (timeline cards) or floats over page content (menu button, skip link) needs `focus-visible:-outline-offset-4`, so its ring isn't clipped or drawn over arbitrary colours.
+**Styling:** Tailwind CSS v4 using @theme syntax in theme.css. Dark mode via `.dark` class (hardcoded on `<html>` in app.html — the site is dark-only). Keyboard focus is one shared `:focus-visible` accent ring in theme.css's base layer, so don't put `outline-none` on controls; a control that fills an `overflow-hidden` parent (timeline cards) or floats over page content (menu button, skip link) needs `focus-visible:-outline-offset-4`, so its ring isn't clipped or drawn over arbitrary colours. `scroll-pt-24` on `html` in theme.css keeps focused elements and link targets clear of the sticky header; raise it if the header gets taller.
 
 **Images/fonts:** `@sveltejs/enhanced-img` and `vite-imagetools` handle image processing (e.g. the OG image is an SVG rasterized to webp at build time); `fontaine` generates font fallback metrics.
 

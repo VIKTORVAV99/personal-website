@@ -94,7 +94,9 @@
 }
 
 html {
-  @apply bg-surface-50 text-black;
+  /* scroll-pt keeps focused elements and link targets clear of the sticky header,
+     which is 5rem tall on phones and 5.75rem on desktop. */
+  @apply bg-surface-50 scroll-pt-24 text-black;
 }
 
 html.dark {
