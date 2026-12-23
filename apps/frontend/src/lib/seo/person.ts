@@ -9,6 +9,7 @@ import {
   createDefinedTermSchema,
   createEducationalCredentialSchema,
   createImageObjectSchema,
+  createNodeRef,
 } from "structured-data-generators";
 
 import portrait from "#images/Viktor_Andersson.jpeg";
@@ -22,8 +23,12 @@ import {
 } from "#lib/config.ts";
 import { SITE_OWNER_PERSON_REF } from "#lib/seo/nodes.server.ts";
 
+const ELECTRICITY_MAPS_ID = `${SITE_URL}/#electricity-maps`;
+const IKEA_ID = `${SITE_URL}/#ikea`;
+const HALMSTAD_UNIVERSITY_ID = `${SITE_URL}/#halmstad-university`;
+
 export const electricityMaps = createOrganizationSchema({
-  "@id": `${SITE_URL}/#electricity-maps`,
+  "@id": ELECTRICITY_MAPS_ID,
   name: "Electricity Maps",
   alternateName: ["ElectricityMap", "EMap", "EMaps"],
   url: "https://www.electricitymaps.com",
@@ -36,7 +41,7 @@ export const electricityMaps = createOrganizationSchema({
 });
 
 const ikea = createOrganizationSchema({
-  "@id": `${SITE_URL}/#ikea`,
+  "@id": IKEA_ID,
   name: "IKEA",
   url: "https://www.ikea.com",
   location: createPlaceSchema("Älmhult", "SE"),
@@ -44,7 +49,7 @@ const ikea = createOrganizationSchema({
 });
 
 const hh = createCollegeOrUniversitySchema({
-  "@id": `${SITE_URL}/#halmstad-university`,
+  "@id": HALMSTAD_UNIVERSITY_ID,
   name: "Halmstad University",
   url: "https://www.hh.se",
   location: createPlaceSchema("Halmstad", "SE"),
@@ -103,7 +108,7 @@ export const siteOwnerPerson = createPersonSchema({
       roleName: "Open Source Community Engineer",
       startDate: "2022-12",
       endDate: "2025-06",
-      worksFor: electricityMaps,
+      worksFor: createNodeRef(ELECTRICITY_MAPS_ID),
     }),
     createEmployeeRoleSchema({
       roleName: "FOOD Co-Worker",
@@ -115,7 +120,7 @@ export const siteOwnerPerson = createPersonSchema({
       roleName: "FOOD Co-Worker",
       startDate: "2019-06",
       endDate: "2019-08",
-      worksFor: ikea,
+      worksFor: createNodeRef(IKEA_ID),
     }),
   ],
   alumniOf: hh,
@@ -125,7 +130,7 @@ export const siteOwnerPerson = createPersonSchema({
       credentialCategory: createDefinedTermSchema({ name: "Degree", termCode: "BSc" }),
       educationalLevel: "Bachelor",
       datePublished: "2025-06",
-      recognizedBy: hh,
+      recognizedBy: createNodeRef(HALMSTAD_UNIVERSITY_ID),
     }),
     createEducationalCredentialSchema({
       name: "High School Diploma in Information and Media Technology",
