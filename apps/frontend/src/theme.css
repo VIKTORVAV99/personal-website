@@ -83,6 +83,9 @@
      use `accent` utilities (text-accent, hover:text-accent, …) not green-*. */
   --color-accent: #22c55e;
 
+  /* Muted — secondary text */
+  --color-muted: var(--color-surface-300);
+
   /* Font families */
   --font-inter: "Inter", "Inter fallback", sans-serif;
   --font-mono: "Monaspace Neon", "Monaspace Neon fallback", monospace;
@@ -110,6 +113,13 @@ html.dark {
 
   a:hover {
     @apply underline;
+  }
+}
+
+/* Dividers */
+@layer base {
+  hr {
+    @apply border-surface-700;
   }
 }
 

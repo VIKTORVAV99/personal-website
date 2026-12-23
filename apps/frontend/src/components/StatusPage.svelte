@@ -28,7 +28,7 @@
     <h1>
       {title}
     </h1>
-    <p class="text-surface-300">
+    <p class="text-muted">
       {description}
     </p>
   </div>

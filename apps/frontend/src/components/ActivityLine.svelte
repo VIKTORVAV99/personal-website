@@ -12,7 +12,7 @@
   };
 </script>
 
-<span class="text-surface-300">
+<span class="text-muted">
   {verbs[activity.type]}
   {#if activity.private}a private repo{:else}<Link href={activity.url} class="underline-offset-4">
       {activity.repo}

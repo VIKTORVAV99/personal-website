@@ -17,6 +17,6 @@
     <Highlight>{prefix[0]}</Highlight>{prefix.slice(1)}{path}
   </div>
   {#if subtitle}
-    <p class="text-surface-300 text-lg">{subtitle}</p>
+    <p class="text-muted text-lg">{subtitle}</p>
   {/if}
 </div>

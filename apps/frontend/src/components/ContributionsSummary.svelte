@@ -5,8 +5,8 @@
 </script>
 
 {#if hasContributions(contributions)}
-  <hr class="border-surface-700 my-1 w-full" />
-  <span class="text-surface-300">Contributions in the past {contributions.days} days:</span>
-  <span class="text-surface-300">{contributions.publicCount} public</span>
-  <span class="text-surface-300">{contributions.privateCount} private</span>
+  <hr class="my-1 w-full" />
+  <span class="text-muted">Contributions in the past {contributions.days} days:</span>
+  <span class="text-muted">{contributions.publicCount} public</span>
+  <span class="text-muted">{contributions.privateCount} private</span>
 {/if}

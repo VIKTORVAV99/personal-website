@@ -34,7 +34,7 @@
       <!-- The min-height is an estimate (two lines per entry) that keeps the
            footer from jumping when the log arrives. -->
       <div
-        class="reveal text-surface-300 flex flex-col gap-2"
+        class="reveal text-muted flex flex-col gap-2"
         style:min-height="calc({LOG_LIMIT * 2}lh + {LOG_LIMIT - 1} * 0.5rem)"
       >
         {#each { length: LOG_LIMIT }, row}
@@ -45,9 +45,9 @@
       <div class="flex flex-col gap-2">
         <!-- null means the backend was unreachable at request time. -->
         {#if activity === null}
-          <span class="text-surface-300">fatal: unable to read from remote</span>
+          <span class="text-muted">fatal: unable to read from remote</span>
         {:else if activity.log.length === 0}
-          <span class="text-surface-300">no recent activity</span>
+          <span class="text-muted">no recent activity</span>
         {:else}
           {#each activity.log as entry}
             <ActivityLine activity={entry} />
