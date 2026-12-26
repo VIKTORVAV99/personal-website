@@ -28,7 +28,7 @@
     "portfolio-backend": "workspace:*"
   },
   "devDependencies": {
-    "@lucide/svelte": "^1.93.0",
+    "@lucide/svelte": "^1.96.0",
     "@sveltejs/adapter-cloudflare": "^9.1.0",
     "@sveltejs/enhanced-img": "^1.0.1",
     "@sveltejs/kit": "^3.5.3",
