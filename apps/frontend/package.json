@@ -30,7 +30,7 @@
   "devDependencies": {
     "@lucide/svelte": "^1.93.0",
     "@sveltejs/adapter-cloudflare": "^9.1.0",
-    "@sveltejs/enhanced-img": "^1.0.1",
+    "@sveltejs/enhanced-img": "^1.0.2",
     "@sveltejs/kit": "^3.5.3",
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@tailwindcss/typography": "^0.5.20",
